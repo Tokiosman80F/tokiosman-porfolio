@@ -47,5 +47,6 @@ const root = linkedRoot();
 const nextConfig: NextConfig = {
   ...(root && { turbopack: { root } }),
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
+  experimental: { agentUpgrade: "security" },
 };
 export default nextConfig;
