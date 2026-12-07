@@ -9,7 +9,7 @@ export const site = {
     "I design, build and maintain SaaS products, CRMs, business tools and complex web apps for small, mid-size and large companies. Fixed quote in 24 hours.",
   // The Cal.com event every "Book a call" CTA reads; components/BookingModal.tsx opens it as a modal.
   bookingUrl: "https://cal.com/tokiosman/project-call",
-  email: "tokiosman@outlook.com",
+  email: "hello@tokiosman.com",
   phone: "+880 1987-556588",
   whatsapp: "https://wa.me/8801987556588",
   // The floating WhatsApp button opens a small chat panel: pick a topic and WhatsApp opens with that message

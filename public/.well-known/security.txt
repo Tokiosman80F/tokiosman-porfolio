@@ -1,4 +1,4 @@
-Contact: mailto:tokiosman@outlook.com
+Contact: mailto:hello@tokiosman.com
 Expires: 2027-11-02T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://tokiosman.com/.well-known/security.txt

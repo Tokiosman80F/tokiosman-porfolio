@@ -27,28 +27,42 @@ export const contactForm = {
   },
   submit: "Send message",
   sending: "Sending…",
-  // No CRM connected: the form hands the message to the visitor's email app instead (said before they send)
-  submitEmail: "Send via your email app",
-  emailNote: `Opens your email app with your message written out, addressed to ${site.email}.`,
-  emailOpened: "Your email app should have opened with your message ready to send. Nothing opened? Email me at",
-  emailSubject: "Project enquiry: {projectType}",
-  // Shown only once the CRM is connected (the claim has to be true)
-  crmNote: "This form sends your message straight to my CRM. Want the same for your business?",
   success: {
     heading: "Thanks, {name}! 🎉",
     text: "Your message is in. I'll reply within 24 hours. In the meantime, feel free to book a call.",
     cta: { label: "Book a free call", href: site.bookingUrl },
   },
-  // CRM connected but the send failed: what they typed is kept, and one click emails it instead
-  error: "Your message didn't go through. Nothing you typed is lost:",
-  errorAction: "Email this message instead",
+  // The send failed: what they typed is kept, and the direct channels are offered instead
+  error: {
+    text: "Sorry, your message didn't go through. Nothing you typed is lost. Try again, or reach me directly:",
+    email: "email me",
+    whatsapp: "message me on WhatsApp",
+  },
   honeypot: "Leave this field empty",
   // DRAFT: no pre-ticked box; sending is the agreement, and the link says what happens to the data
-  consent: { before: "By sending, you agree to the", link: "Privacy Policy", href: "/privacy" },
+  consent: { before: "By sending this, you agree to my", link: "Privacy Policy", href: "/privacy" },
   validation: {
     name: "Please enter your name.",
     email: "Please enter a valid email address.",
     projectType: "Please pick a project type.",
     message: "Please tell me a little about your project.",
   },
+};
+
+// The automatic reply a visitor gets after sending the form (plain-text email, from me)
+export const autoReply = {
+  subject: "Thanks for your message",
+  text: (name: string) =>
+    [
+      `Hi ${name},`,
+      "",
+      "Thanks for getting in touch. I've got your message and I'll reply within 24 hours with a fixed quote or the next steps.",
+      "",
+      "If you'd rather talk sooner:",
+      `Book a free 30-minute call: ${site.bookingUrl}`,
+      `Message me on WhatsApp: ${site.whatsapp}`,
+      "",
+      "Toki",
+      site.url,
+    ].join("\n"),
 };

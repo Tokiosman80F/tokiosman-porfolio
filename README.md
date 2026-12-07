@@ -26,12 +26,13 @@ pnpm lint
 
 ## Environment variables
 
-All optional. Without them the site works and the contact form opens the visitor's email app with their message written out.
+Needed by the contact form (`app/actions/contact.ts`), which emails each enquiry via Resend:
 
 | Variable | Purpose |
 | --- | --- |
-| `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN` | Contact form → Zoho CRM lead (a Zoho "Self Client" with `ZohoCRM.modules.leads.CREATE`) |
-| `ZOHO_ACCOUNTS_URL`, `ZOHO_API_URL` | Zoho data centre, if not `.com` (e.g. `https://accounts.zoho.eu`) |
+| `RESEND_API_KEY` | Sends the enquiry to me and the auto-reply to the visitor, from `hello@tokiosman.com` (the domain must be verified in Resend) |
+| `CONTACT_TO_EMAIL` | Where enquiries are delivered |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile widget and its server-side check |
 
 Put them in `.env.local` for local development and in the Vercel project settings for production.
 
@@ -55,7 +56,7 @@ Case study pages (`/work/[slug]`) are generated from `content/projects.ts`; add 
 app/            routes, layout, global styles, server actions (contact form)
 components/     layout (header, dock, footer), sections, ui primitives
 content/        all site copy and data
-lib/            contact-form validation, CRM helpers
+lib/            contact-form validation, rate limit
 public/         images, client logos, tech logos, avatars
 docs/           source notes and reference images from the owner
 ```
@@ -65,7 +66,7 @@ Design and product context: [`DESIGN.md`](DESIGN.md) (design system), [`PRODUCT.
 ## Before launch
 
 - Set `bookingUrl` in `content/site.ts` to the real Cal.com event link (the "Book a call" buttons open it as a modal).
-- Add the Zoho environment variables, or keep the email fallback.
+- Set the contact form environment variables above and verify `tokiosman.com` in Resend.
 - Replace the placeholder case studies (`content/projects.ts`) and testimonials (`content/testimonials.ts`, currently hidden).
 
 ## Deploy

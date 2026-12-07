@@ -10,10 +10,8 @@ import { contactForm as c, projectTypes } from "@/content/final-cta";
 import {
   ELAPSED,
   HONEYPOT,
-  mailtoHref,
   readContact,
   validateContact,
-  type ContactData,
   type ContactErrors,
   type ContactField,
   type ContactState,
@@ -22,12 +20,12 @@ import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 // Secondary path beside the call (docs/cta.md), always open (user's choice). Validated in the browser first (errors linked with aria-describedby, focus moves to the
-// first one), then again by the server action. A hidden honeypot field catches bots; Cloudflare Turnstile
-// joins in when its keys are set (it only loads with the CRM: the email path never reaches the server).
-// No CRM connected (crmReady false): the button says so up front and opens the visitor's email app with the
-// message written out. A failed send keeps what they typed and offers the same email link.
+// first one), then again by the server action, which emails the enquiry via Resend. A hidden honeypot field
+// and Cloudflare Turnstile catch bots; the Turnstile script loads only where this form renders.
+// A failed send keeps what they typed and offers email and WhatsApp instead.
 
 const initial: ContactState = { status: "idle" };
+const turnstileKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 const fieldClass = (invalid: boolean) =>
   cn(
     "mt-1.5 min-h-11 w-full rounded-lg border bg-paper-card px-unit-3 py-2.5 font-sans text-body-md text-ink-black placeholder:text-ink-muted",
@@ -36,23 +34,45 @@ const fieldClass = (invalid: boolean) =>
 
 declare global {
   interface Window {
-    turnstile?: { reset: () => void };
+    turnstile?: {
+      render: (el: HTMLElement, opts: { sitekey: string; theme: string; size: string }) => string;
+      reset: (id?: string) => void;
+      remove: (id: string) => void;
+    };
   }
 }
 
-export function ContactForm({ crmReady, turnstileKey }: { crmReady: boolean; turnstileKey: string }) {
+export function ContactForm() {
   const [state, action, pending] = useActionState(sendContact, initial);
   const shownAt = useRef(0);
   useEffect(() => {
     shownAt.current = Date.now();
   }, []);
+  // Rendered explicitly, not by the script's one-off page scan, so the widget also appears after a
+  // client-side navigation. Its theme follows the site's at render time.
+  // ponytail: toggling the theme later doesn't restyle the widget; re-render on data-theme change if it matters.
+  const widgetEl = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | undefined>(undefined);
+  const renderTurnstile = () => {
+    if (!window.turnstile || !widgetEl.current || widgetId.current) return;
+    widgetId.current = window.turnstile.render(widgetEl.current, {
+      sitekey: turnstileKey,
+      theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+      size: "flexible",
+    });
+  };
+  useEffect(() => {
+    renderTurnstile(); // script already loaded (remount); otherwise onReady below renders it
+    return () => {
+      if (widgetId.current) window.turnstile?.remove(widgetId.current);
+      widgetId.current = undefined;
+    };
+  }, []);
   // A Turnstile token works once, so a failed send needs a new one before the visitor can retry
   useEffect(() => {
-    if (state.status === "error") window.turnstile?.reset();
+    if (state.status === "error") window.turnstile?.reset(widgetId.current);
   }, [state]);
   const [clientErrors, setClientErrors] = useState<ContactErrors>({});
-  const [last, setLast] = useState<ContactData | null>(null); // last valid message, for the email fallback
-  const [mailed, setMailed] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const uid = useId();
   const id = (f: string) => `${uid}-${f}`;
@@ -75,12 +95,6 @@ export function ContactForm({ crmReady, turnstileKey }: { crmReady: boolean; tur
     const first = Object.keys(errs)[0] as ContactField | undefined;
     if (first) {
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
-      return;
-    }
-    setLast(values);
-    if (!crmReady) {
-      window.location.href = mailtoHref(values);
-      setMailed(true);
       return;
     }
     data.set(ELAPSED, String(Date.now() - shownAt.current));
@@ -169,43 +183,33 @@ export function ContactForm({ crmReady, turnstileKey }: { crmReady: boolean; tur
           {error("message")}
         </div>
 
-        {crmReady && turnstileKey && (
-          <>
-            <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
-            <div className="cf-turnstile" data-sitekey={turnstileKey} data-size="flexible" />
-          </>
-        )}
+        <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onReady={renderTurnstile} />
+        <div ref={widgetEl} />
 
         <button
           type="submit"
           disabled={pending}
+          aria-busy={pending}
           className={cn(inkButton(), "cursor-pointer disabled:cursor-wait disabled:opacity-70")}
         >
-          <InkButtonFace icon={ArrowRight} label={pending ? c.sending : crmReady ? c.submit : c.submitEmail} />
+          <InkButtonFace icon={ArrowRight} label={pending ? c.sending : c.submit} />
         </button>
 
         <div aria-live="polite">
-          {state.status === "error" && !pending && last && (
+          {state.status === "error" && !pending && (
             <p className="font-sans text-body-sm text-error">
-              {c.error}{" "}
-              <a href={mailtoHref(last)} className="font-semibold text-ink-black underline underline-offset-2">
-                {c.errorAction}
-              </a>
-              {" "}({site.email}).
-            </p>
-          )}
-          {mailed && (
-            <p className="font-sans text-body-sm text-on-surface-variant">
-              {c.emailOpened}{" "}
+              {c.error.text}{" "}
               <a href={`mailto:${site.email}`} className="font-semibold text-ink-black underline underline-offset-2">
-                {site.email}
+                {c.error.email}
+              </a>{" "}
+              ({site.email}) or{" "}
+              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink-black underline underline-offset-2">
+                {c.error.whatsapp}
               </a>
               .
             </p>
           )}
         </div>
-        {/* The before-send note gives way to the after-send message */}
-        {!mailed && <p className="font-sans text-body-sm text-ink-muted">{crmReady ? c.crmNote : c.emailNote}</p>}
         <p className="font-sans text-body-sm text-ink-muted">
           {c.consent.before}{" "}
           <Link href={c.consent.href} className="font-medium text-ink-black underline underline-offset-2">
