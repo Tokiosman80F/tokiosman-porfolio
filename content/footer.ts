@@ -43,7 +43,7 @@ export const footer = {
     {
       title: "Contact",
       links: [
-        { label: site.email, href: `mailto:${site.email}`, logo: "outlook" },
+        { label: site.email, href: `mailto:${site.email}`, logo: "mail" },
         { label: site.phone, href: site.whatsapp, external: true, logo: "whatsapp" },
       ],
     },
