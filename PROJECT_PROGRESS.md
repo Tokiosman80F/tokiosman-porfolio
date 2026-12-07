@@ -1768,3 +1768,13 @@ Vercel Web Analytics added as its plain script in `app/layout.tsx` (production o
 Owner's direction: present Toki as a software engineer with strong UI taste who builds and maintains SaaS products, business tools, CRMs and complex web apps, for small, mid-size and large companies. Not a basic web designer. The Pricing section was removed at the owner's request; prices live in "Pick what you need" and on the service pages, and payment terms in the FAQ and service pages.
 
 - **Waiting on the owner:** confirm "20+ projects shipped", ask a client for a real quote, and decide whether "200+ problems solved" (removed) comes back.
+
+## Contact form sends email via Resend (2026-12-07)
+
+The form no longer opens the visitor's email app, and the unused Zoho CRM code is gone (`lib/crm.ts` deleted, Zoho env vars dropped from the README). Zoho CRM stays in the copy as a service and tool Toki offers.
+
+- `app/actions/contact.ts`: same guards as before (honeypot → silent success, 3-second minimum, 5 per hour per IP in memory, which resets per serverless instance), then Turnstile verified with `siteverify`, now required. Then two plain-text emails via Resend: the enquiry to `CONTACT_TO_EMAIL` (from "Toki Osman Website <hello@tokiosman.com>", reply-to the visitor, subject "New enquiry: {name}", page URL from the Referer header, time), and an auto-reply to the visitor (`autoReply` in `content/final-cta.ts`). A failed auto-reply is only logged; a failed enquiry email shows the error state.
+- `ContactForm.tsx`: Turnstile is rendered explicitly (`?render=explicit`), so it also appears after client-side navigation, with its theme taken from `data-theme`. The error state offers email and WhatsApp. Consent line: "By sending this, you agree to my Privacy Policy."
+- Privacy policy processors: Resend replaces Zoho CRM.
+- `resend` added to `package.json` and the lockfile with `--lockfile-only`: `node_modules` is a junction, and the package was already present there.
+- Env: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `TURNSTILE_SECRET_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. `tokiosman.com` must be verified in Resend.

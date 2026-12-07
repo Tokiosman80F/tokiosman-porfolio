@@ -47,11 +47,11 @@ export const privacy: LegalDoc = {
       body: ["I use these services to run my work, and each one processes data only for its part of the job:"],
       list: [
         "Vercel: hosts this site, keeps its server logs and counts page visits.",
-        "Zoho CRM: stores contact form enquiries.",
+        "Resend: delivers contact form messages to me, and the automatic reply to you.",
         "Cal.com: runs booking and video calls.",
         "Microsoft (Outlook) and Google: email and calendars, which hold booking details and messages.",
         "Meta (WhatsApp and Messenger): only if you message me there.",
-        "Cloudflare Turnstile: checks that form submissions come from a person, when it's switched on.",
+        "Cloudflare Turnstile: checks that form submissions come from a person.",
         "Payoneer: processes payments from clients.",
       ],
       after: ["I don't sell your personal data or share it for advertising, as those terms are used in California's privacy laws (CCPA/CPRA). I'd only disclose it to anyone else if the law required me to."],
