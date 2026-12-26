@@ -270,7 +270,10 @@
 }
 
 /* Phone splash loader (SplashLoader): letters rise out of their line, the canary box sweeps open, the dot
-   pops, the caption fades up, the bar fills */
+   pops, the caption fades up, the bar fills, then the panel lifts away */
+@keyframes splash-out {
+  to { translate: 0 -100%; visibility: hidden; }
+}
 @keyframes splash-rise {
   from { translate: 0 110%; }
   to { translate: 0 0; }

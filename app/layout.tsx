@@ -60,11 +60,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             phone splash loader is skipped if it already played this session (SplashLoader) */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(sessionStorage.getItem("loader-seen"))document.documentElement.setAttribute("data-loader-done","")}catch(e){}`,
+            __html: `try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(sessionStorage.getItem("loader-seen"))document.documentElement.setAttribute("data-loader-done","");sessionStorage.setItem("loader-seen","1")}catch(e){}`,
           }}
         />
         <noscript>
-          <style>{"[data-reveal] > * { opacity: 1 !important; } .splash { display: none !important; }"}</style>
+          <style>{"[data-reveal] > * { opacity: 1 !important; }"}</style>
         </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
         {/* Vercel Web Analytics, as its plain script: no package, since node_modules here is a shared junction. Served
