@@ -119,7 +119,7 @@ function CaseFile({ project: p, index }: { project: Project; index: number }) {
                   width={p.image.width}
                   height={p.image.height}
                   sizes="(min-width: 1024px) 576px, 100vw"
-                  className="aspect-[512/279] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+                  className="aspect-512/279 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
                 />
               </div>
             </div>

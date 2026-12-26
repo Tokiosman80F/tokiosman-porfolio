@@ -19,7 +19,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
       {/* Grid texture + corner glow, as in the reference */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.06)_1px,transparent_1px)] bg-[size:3rem_3rem]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.06)_1px,transparent_1px)] bg-size-[3rem_3rem]"
       />
       <div
         aria-hidden
@@ -93,7 +93,7 @@ export function TestimonialCarousel({ items, label }: { items: Testimonial[]; la
         )}
       >
         {items.map((t) => (
-          <li key={t.name} className="w-[88%] max-w-lg shrink-0 snap-start sm:w-[26rem] lg:w-[32rem]">
+          <li key={t.name} className="w-[88%] max-w-lg shrink-0 snap-start sm:w-104 lg:w-lg">
             <TestimonialCard t={t} />
           </li>
         ))}

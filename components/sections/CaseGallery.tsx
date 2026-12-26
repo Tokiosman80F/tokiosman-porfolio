@@ -70,7 +70,7 @@ export function CaseGallery({ images, title, address, dark }: { images: ProjectI
                 height={img.height}
                 sizes="(min-width: 768px) 672px, 100vw"
                 priority={i === 0}
-                className="aspect-[512/279] w-full object-cover"
+                className="aspect-512/279 w-full object-cover"
               />
             </div>
           ))}

@@ -41,7 +41,7 @@ export function ThemeToggle() {
         {dark ? (
           <Sun aria-hidden className="size-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-90 motion-reduce:transition-none" />
         ) : (
-          <Moon aria-hidden className="size-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-[20deg] group-hover:scale-110 motion-reduce:transition-none" />
+          <Moon aria-hidden className="size-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-[-20deg] group-hover:scale-110 motion-reduce:transition-none" />
         )}
       </span>
     </button>

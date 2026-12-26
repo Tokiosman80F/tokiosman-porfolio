@@ -88,7 +88,7 @@ export function ServiceShowcase({ items, detailsLabel }: { items: ShowcaseItem[]
           out of the tab order because the list rows already carry the same links */}
       <Link href={a.href} aria-hidden tabIndex={-1} className="group/preview hidden flex-col overflow-hidden rounded-2xl bg-white lg:col-span-7 lg:flex">
         <div key={a.slug} className="flex flex-1 animate-[tile-in_0.35s_ease-out] flex-col">
-          <div className="group relative h-80 overflow-hidden bg-surface-container-low [mask-image:linear-gradient(to_bottom,black_82%,transparent)]">
+          <div className="group relative h-80 overflow-hidden bg-surface-container-low mask-[linear-gradient(to_bottom,black_82%,transparent)]">
             {a.art}
           </div>
           <div className="flex flex-1 flex-col p-unit-8 pt-unit-6">

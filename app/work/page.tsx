@@ -60,7 +60,7 @@ const list = (items: typeof projects) => (
                         height={p.image.height}
                         sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
                         className={cn(
-                          "aspect-[512/279] w-full rounded-xl border object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none",
+                          "aspect-512/279 w-full rounded-xl border object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none",
                           dark ? "border-white/15" : "border-border-strong",
                         )}
                       />

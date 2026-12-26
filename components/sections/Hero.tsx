@@ -97,7 +97,7 @@ export default function Hero() {
           {/* From lg: one centred row. Below lg: an endless marquee (the row is rendered twice and the track
               slides by half its width, so it loops seamlessly), faded at both edges, paused while touched.
               With reduced motion the global rule stops it and the row scrolls sideways by hand instead. */}
-          <div tabIndex={0} role="region" aria-label="Client logos" className="w-full max-lg:overflow-hidden max-lg:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] max-lg:motion-reduce:overflow-x-auto">
+          <div tabIndex={0} role="region" aria-label="Client logos" className="w-full max-lg:overflow-hidden max-lg:mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] max-lg:motion-reduce:overflow-x-auto">
             <div className="flex w-max max-lg:animate-[marquee_26s_linear_infinite] max-lg:active:[animation-play-state:paused] lg:w-full lg:justify-center">
               <ul aria-label="Clients" className={logoRow}>
                 <LogoTiles logos={trustedBy.logos} />

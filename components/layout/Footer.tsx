@@ -21,7 +21,7 @@ const tone = (i: number) => {
 
 function TileBand() {
   return (
-    <div aria-hidden className="h-28 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_45%)] sm:h-36">
+    <div aria-hidden className="h-28 overflow-hidden mask-[linear-gradient(to_bottom,transparent,black_45%)] sm:h-36">
       <div className="mx-auto grid max-w-page grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2 px-page-pad-mobile lg:px-page-pad-desktop">
         {Array.from({ length: TILES }, (_, i) => (
           <span
@@ -44,7 +44,7 @@ const linkClass = "inline-flex min-h-11 min-w-11 items-center font-sans text-bod
 function ContactMark({ logo }: { logo: string }) {
   return (
     <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border-hairline bg-white shadow-xs">
-      <Image src={`/logos/${logo}.svg`} alt="" width={18} height={18} unoptimized className="size-[18px] object-contain" />
+      <Image src={`/logos/${logo}.svg`} alt="" width={18} height={18} unoptimized className="size-4.5 object-contain" />
     </span>
   );
 }

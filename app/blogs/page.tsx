@@ -49,7 +49,7 @@ export default function BlogPage() {
                       alt=""
                       {...bannerSize}
                       unoptimized
-                      className="aspect-[1200/630] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+                      className="aspect-1200/630 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-unit-6">

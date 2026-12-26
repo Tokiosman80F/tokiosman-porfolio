@@ -142,7 +142,7 @@ function Block({ block: b }: { block: BlogBlock }) {
     case "table":
       return (
         <div className="overflow-x-auto rounded-2xl border border-border-hairline">
-          <table className="w-full min-w-[36rem] border-collapse text-left font-sans text-body-sm">
+          <table className="w-full min-w-xl border-collapse text-left font-sans text-body-sm">
             <caption className="sr-only">{b.caption}</caption>
             <thead className="bg-surface-container-low">
               <tr>
@@ -234,7 +234,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
                 {/* The About section's faint grid, fading out from the top right */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-border-strong)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-strong)_1px,transparent_1px)] [mask-image:radial-gradient(70%_90%_at_100%_0%,black,transparent)] bg-[size:2rem_2rem]"
+                  className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-border-strong)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-strong)_1px,transparent_1px)] mask-[radial-gradient(70%_90%_at_100%_0%,black,transparent)] bg-size-[2rem_2rem]"
                 />
                 <p className="font-mono text-mono-tag tracking-widest text-ink-muted uppercase">{t.toc}</p>
                 <ol className="mt-unit-3 space-y-unit-2 font-sans text-body-md">

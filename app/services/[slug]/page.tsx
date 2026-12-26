@@ -94,7 +94,7 @@ function PlanCard({ plan }: { plan: ServicePlan }) {
         <Pattern
           kind="dots"
           id={`plan-${plan.name.toLowerCase()}`}
-          className={cn("[mask-image:radial-gradient(70%_90%_at_100%_0%,black,transparent)]", dark ? "text-on-primary opacity-25" : "text-ink-black opacity-[0.12]")}
+          className={cn("mask-[radial-gradient(70%_90%_at_100%_0%,black,transparent)]", dark ? "text-on-primary opacity-25" : "text-ink-black opacity-[0.12]")}
         />
         <div className="relative">
           <div className="flex min-h-7 flex-wrap items-center gap-unit-3">
@@ -174,7 +174,7 @@ export default async function ServicePageRoute({ params }: PageProps<"/services/
                   </Button>
                 </div>
               </div>
-              <div aria-hidden className="group relative h-80 overflow-hidden rounded-3xl bg-surface-container-low [mask-image:linear-gradient(to_bottom,black_85%,transparent)] sm:h-96 lg:col-span-6">
+              <div aria-hidden className="group relative h-80 overflow-hidden rounded-3xl bg-surface-container-low mask-[linear-gradient(to_bottom,black_85%,transparent)] sm:h-96 lg:col-span-6">
                 <Art />
               </div>
             </div>
@@ -236,7 +236,7 @@ export default async function ServicePageRoute({ params }: PageProps<"/services/
           <ul className="mt-unit-8 grid grid-cols-1 gap-unit-4 md:grid-cols-3">
             {p.audience.items.map((a, i) => (
               <li key={a.title} className="relative overflow-hidden rounded-2xl bg-surface-container-low p-unit-6 sm:p-unit-8">
-                <Pattern kind="waves" id={`audience-${i}`} className="text-ink-black opacity-[0.16] [mask-image:radial-gradient(80%_100%_at_100%_100%,black,transparent)]" />
+                <Pattern kind="waves" id={`audience-${i}`} className="text-ink-black opacity-[0.16] mask-[radial-gradient(80%_100%_at_100%_100%,black,transparent)]" />
                 <div className="relative">
                   <span className="font-mono text-mono-tag text-ink-muted tabular-nums">{num(i)}</span>
                   <h3 className="mt-unit-4 font-sans text-body-lead font-semibold text-ink-black">{a.title}</h3>
@@ -431,7 +431,7 @@ export default async function ServicePageRoute({ params }: PageProps<"/services/
           <ol className="mt-unit-12 grid grid-cols-1 gap-unit-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-unit-4">
             {p.process.steps.map((s, i) => (
               <li key={s.step} className="relative flex flex-col">
-                {i < p.process.steps.length - 1 && <span aria-hidden className="absolute top-[15px] left-10 hidden w-[calc(100%-1.5rem)] border-t-2 border-dotted border-ink-muted lg:block" />}
+                {i < p.process.steps.length - 1 && <span aria-hidden className="absolute top-3.75 left-10 hidden w-[calc(100%-1.5rem)] border-t-2 border-dotted border-ink-muted lg:block" />}
                 <span aria-hidden className="relative flex size-8 items-center justify-center rounded-md border border-ink-black bg-canary-yellow font-mono text-mono-tag font-bold text-on-accent shadow-offset-sm">
                   {num(i)}
                 </span>

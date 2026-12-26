@@ -23,9 +23,9 @@ export default function Logo({ size = "md", className }: LogoProps) {
     >
       <span
         className={cn(
-          "logo-word bg-[linear-gradient(to_right,var(--color-ink-black)_46%,var(--color-canary-yellow)_54%)] bg-clip-text text-transparent [background-size:220%_100%] [background-position:0%_0]",
+          "logo-word bg-[linear-gradient(to_right,var(--color-ink-black)_46%,var(--color-canary-yellow)_54%)] bg-clip-text text-transparent bg-size-[220%_100%] bg-position-[0%_0]",
           "[-webkit-text-stroke:0.07em_transparent] [paint-order:stroke_fill] transition-[background-position,-webkit-text-stroke-color] delay-100 duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-          "group-hover:[background-position:100%_0] group-hover:[-webkit-text-stroke-color:var(--color-on-accent)] group-focus-visible:[background-position:100%_0] group-focus-visible:[-webkit-text-stroke-color:var(--color-on-accent)]",
+          "group-hover:bg-position-[100%_0] group-hover:[-webkit-text-stroke-color:var(--color-on-accent)] group-focus-visible:bg-position-[100%_0] group-focus-visible:[-webkit-text-stroke-color:var(--color-on-accent)]",
         )}
       >
         tokiosman

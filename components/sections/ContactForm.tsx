@@ -66,7 +66,7 @@ export function ContactForm() {
         className="relative mt-unit-6 space-y-unit-4"
       >
         {/* Honeypot: off-screen and skipped by keyboard and assistive tech; only bots fill it */}
-        <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <div aria-hidden className="absolute left-[-9999px] h-px w-px overflow-hidden">
           <label>
             {c.honeypot}
             <input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="off" />

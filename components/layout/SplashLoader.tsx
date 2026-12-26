@@ -63,7 +63,7 @@ export function SplashLoader() {
     <div
       aria-hidden
       style={{ ["--splash-ease" as string]: ease }}
-      className="splash fixed inset-0 z-[100] flex flex-col bg-white px-page-pad-mobile pt-24 pb-[max(2rem,env(safe-area-inset-bottom))] transition-[translate,visibility] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] md:hidden [html[data-loader-done]_&]:invisible [html[data-loader-done]_&]:-translate-y-full motion-reduce:transition-[opacity,visibility] motion-reduce:[html[data-loader-done]_&]:translate-y-0 motion-reduce:[html[data-loader-done]_&]:opacity-0"
+      className="splash fixed inset-0 z-100 flex flex-col bg-white px-page-pad-mobile pt-24 pb-[max(2rem,env(safe-area-inset-bottom))] transition-[translate,visibility] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] md:hidden [html[data-loader-done]_&]:invisible [html[data-loader-done]_&]:-translate-y-full motion-reduce:transition-[opacity,visibility] motion-reduce:[html[data-loader-done]_&]:translate-y-0 motion-reduce:[html[data-loader-done]_&]:opacity-0"
     >
       <div className="flex flex-1 flex-col justify-center">
         <p className="font-logo text-[clamp(3.75rem,19vw,6rem)] leading-[0.95] font-bold tracking-tight text-ink-black">
@@ -94,7 +94,7 @@ export function SplashLoader() {
       </div>
 
       {/* progress: a canary bar filling across the bottom */}
-      <span className="block h-[3px] w-full overflow-hidden rounded-full bg-border-hairline">
+      <span className="block h-0.75 w-full overflow-hidden rounded-full bg-border-hairline">
         <span className="block h-full origin-left animate-[splash-bar_2s_var(--splash-ease)_0.15s_both] rounded-full bg-canary-yellow" />
       </span>
     </div>

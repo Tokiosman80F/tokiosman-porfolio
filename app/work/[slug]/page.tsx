@@ -112,7 +112,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               <div
                 aria-hidden
                 className={cn(
-                  "pointer-events-none absolute inset-0 bg-[size:3rem_3rem] [mask-image:radial-gradient(70%_70%_at_50%_50%,black,transparent)]",
+                  "pointer-events-none absolute inset-0 bg-size-[3rem_3rem] mask-[radial-gradient(70%_70%_at_50%_50%,black,transparent)]",
                   dark
                     ? "bg-[linear-gradient(to_right,rgb(255_255_255/0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.06)_1px,transparent_1px)]"
                     : "bg-[linear-gradient(to_right,rgb(0_0_0/0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgb(0_0_0/0.06)_1px,transparent_1px)]",

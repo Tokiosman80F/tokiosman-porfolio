@@ -27,8 +27,8 @@ const front: Win[] = [
 ];
 
 const depth = {
-  back: "transition-transform duration-700 ease-out [transform:translate(calc(var(--px,0)*-6px),calc(var(--py,0)*-4px))]",
-  front: "transition-transform duration-700 ease-out [transform:translate(calc(var(--px,0)*-16px),calc(var(--py,0)*-10px))]",
+  back: "transition-transform duration-700 ease-out transform-[translate(calc(var(--px,0)*-6px),calc(var(--py,0)*-4px))]",
+  front: "transition-transform duration-700 ease-out transform-[translate(calc(var(--px,0)*-16px),calc(var(--py,0)*-10px))]",
 };
 
 // Traffic lights are mock-UI colours (allowed inside illustrations).
@@ -111,7 +111,7 @@ function Window({ x, y, w, h, v, front }: Win) {
 
 export function HeroArt() {
   return (
-    <HeroParallax className="pointer-events-none absolute inset-x-0 top-0 hidden [mask-image:linear-gradient(to_bottom,black_40%,transparent_75%)] xl:block">
+    <HeroParallax className="pointer-events-none absolute inset-x-0 top-0 hidden mask-[linear-gradient(to_bottom,black_40%,transparent_75%)] xl:block">
       <svg viewBox="0 0 1440 560" className="block h-auto w-full" xmlns="http://www.w3.org/2000/svg">
         {/* Pointer parallax (HeroParallax sets --px / --py): the back range drifts a little, the front range
             and its overlays more, so the peaks separate in depth as the mouse moves */}

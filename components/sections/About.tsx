@@ -19,7 +19,7 @@ function PhotoCard({ className }: { className?: string }) {
       <div className="relative h-96 overflow-hidden lg:h-auto lg:flex-1">
         {/* 4×4 grid, wider than the card so the outer tiles are cut off; the photo takes the centre 2×2
             cells (placed first, the 12 empty tiles auto-fill around it) */}
-        <div className="absolute inset-0 -mx-12 grid grid-cols-4 grid-rows-4 gap-3 p-3 [mask-image:radial-gradient(75%_75%_at_50%_45%,black_55%,transparent)]">
+        <div className="absolute inset-0 -mx-12 grid grid-cols-4 grid-rows-4 gap-3 p-3 mask-[radial-gradient(75%_75%_at_50%_45%,black_55%,transparent)]">
           <div className="col-span-2 col-start-2 row-span-2 row-start-2 rounded-2xl border border-border-hairline bg-white p-1.5 shadow-lg">
             <Image
               src={about.photo.src}
@@ -81,7 +81,7 @@ function StatCard({ className }: { className?: string }) {
     <article className={cn(card, "flex flex-col p-unit-6 sm:p-unit-8", className)}>
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-border-hairline)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-hairline)_1px,transparent_1px)] [mask-image:radial-gradient(60%_60%_at_80%_20%,black,transparent)] bg-[size:4.5rem_4.5rem]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-border-hairline)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-hairline)_1px,transparent_1px)] mask-[radial-gradient(60%_60%_at_80%_20%,black,transparent)] bg-size-[4.5rem_4.5rem]"
       />
       <p className="relative font-display text-[clamp(4.5rem,9vw,7.5rem)] leading-none font-bold tracking-tighter text-ink-black">{s.value}</p>
       <p className="relative mt-unit-2 font-sans text-body-lead text-ink-muted">{s.label}</p>
@@ -103,7 +103,7 @@ function BioCard({ className }: { className?: string }) {
   const b = about.bio;
   return (
     <figure className={cn(card, "flex flex-col justify-center p-unit-6 sm:p-unit-8", className)}>
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 grid w-1/2 grid-cols-3 gap-2 p-2 opacity-60 [mask-image:linear-gradient(to_left,black,transparent)]">
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 grid w-1/2 grid-cols-3 gap-2 p-2 opacity-60 mask-[linear-gradient(to_left,black,transparent)]">
         {Array.from({ length: 12 }, (_, i) => (
           <span key={i} className={cn("rounded-lg", [1, 4, 5, 9].includes(i) ? "bg-canary-yellow/40" : "bg-canary-yellow/15")} />
         ))}

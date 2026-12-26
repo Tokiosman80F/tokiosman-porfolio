@@ -76,8 +76,8 @@ function DemoButtons() {
   const d = processTiles.build.demo;
   return (
     <span className="flex gap-1 font-sans text-[6.5px] leading-none font-semibold">
-      <span className="rounded-full bg-[#2b1d12] px-2 py-[3px] text-[#fdf8f1]">{d.primary}</span>
-      <span className="rounded-full border border-[#2b1d12]/30 px-2 py-[3px] text-[#2b1d12]">{d.secondary}</span>
+      <span className="rounded-full bg-[#2b1d12] px-2 py-0.75 text-[#fdf8f1]">{d.primary}</span>
+      <span className="rounded-full border border-[#2b1d12]/30 px-2 py-0.75 text-[#2b1d12]">{d.secondary}</span>
     </span>
   );
 }
@@ -171,8 +171,8 @@ export function BuildTile({ className }: { className?: string }) {
             </div>
           ))}
           {/* the picked direction, built: the same page on a phone */}
-          <div className="absolute -right-2 -bottom-2 w-16 rounded-[13px] bg-[#121212] p-[3px] shadow-[0_10px_20px_-6px_rgb(0_0_0/0.45)]">
-            <div key={index} className="flex h-[7.5rem] animate-[tile-in_0.4s_ease-out] flex-col gap-1 overflow-hidden rounded-[10px] bg-[#fdf8f1] px-1.5 pt-2.5 pb-1.5">
+          <div className="absolute -right-2 -bottom-2 w-16 rounded-[13px] bg-[#121212] p-0.75 shadow-[0_10px_20px_-6px_rgb(0_0_0/0.45)]">
+            <div key={index} className="flex h-30 animate-[tile-in_0.4s_ease-out] flex-col gap-1 overflow-hidden rounded-[10px] bg-[#fdf8f1] px-1.5 pt-2.5 pb-1.5">
               <DemoNav small />
               <p className="mt-0.5 font-display text-[7px] leading-[1.05] font-bold tracking-tight text-[#2b1d12]">{t.demo.headline}</p>
               <span className="w-fit rounded-full bg-[#2b1d12] px-1.5 py-px font-sans text-[5px] leading-tight font-semibold text-[#fdf8f1]">{t.demo.primary}</span>
@@ -273,7 +273,7 @@ export function DeployTile({ className }: { className?: string }) {
       {/* Dot field: a nod to the reference's dotted world map */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.14)_1px,transparent_1px)] [mask-image:radial-gradient(80%_80%_at_70%_40%,black,transparent)] bg-[size:14px_14px]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.14)_1px,transparent_1px)] mask-[radial-gradient(80%_80%_at_70%_40%,black,transparent)] bg-size-[14px_14px]"
       />
       <div className="relative">
         <TileTitle dark>{t.title}</TileTitle>
@@ -349,7 +349,7 @@ export function SeoTile({ className }: { className?: string }) {
     <Tile className={cn("p-unit-6", className)}>
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-border-hairline)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-hairline)_1px,transparent_1px)] [mask-image:radial-gradient(70%_70%_at_60%_60%,black,transparent)] bg-[size:4rem_4rem]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-border-hairline)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-hairline)_1px,transparent_1px)] mask-[radial-gradient(70%_70%_at_60%_60%,black,transparent)] bg-size-[4rem_4rem]"
       />
       <div className="relative">
         <TileTitle>{t.title}</TileTitle>
@@ -411,7 +411,7 @@ const tones: Record<string, string> = {
   amber: "bg-[#fef3c7] text-[#92400e]",
   grey: "bg-[#f1f5f9] text-[#475569]",
 };
-const row = "flex items-center gap-1.5 border-b border-[#f1f1f1] py-[5px] last:border-0";
+const row = "flex items-center gap-1.5 border-b border-[#f1f1f1] py-1.25 last:border-0";
 
 function AppPanel({ index }: { index: number }) {
   const t = processTiles.apps;
@@ -428,9 +428,9 @@ function AppPanel({ index }: { index: number }) {
             </div>
           ))}
         </div>
-        <div className="mt-1.5 flex h-12 items-end gap-[3px] rounded-md border border-[#ececec] px-1.5 pt-1.5">
+        <div className="mt-1.5 flex h-12 items-end gap-0.75 rounded-md border border-[#ececec] px-1.5 pt-1.5">
           {[40, 55, 35, 70, 60, 85, 75, 95].map((h, i) => (
-            <span key={i} className={cn("flex-1 rounded-t-[2px]", i === 7 ? "bg-[#121212]" : "bg-[#e4e4e7]")} style={{ height: `${h}%` }} />
+            <span key={i} className={cn("flex-1 rounded-t-xs", i === 7 ? "bg-[#121212]" : "bg-[#e4e4e7]")} style={{ height: `${h}%` }} />
           ))}
         </div>
       </>
@@ -442,7 +442,7 @@ function AppPanel({ index }: { index: number }) {
       {rows.map((r) => (
         <li key={r.a} className={row}>
           {index === 0 && (
-            <span className="flex size-[14px] shrink-0 items-center justify-center rounded-full bg-[#e4e4e7] font-sans text-[6px] font-semibold text-[#3f3f46]">
+            <span className="flex size-3.5 shrink-0 items-center justify-center rounded-full bg-[#e4e4e7] font-sans text-[6px] font-semibold text-[#3f3f46]">
               {r.initials}
             </span>
           )}
@@ -471,9 +471,9 @@ export function AppsTile({ className }: { className?: string }) {
       >
         <div className="flex overflow-hidden rounded-lg bg-[#fff] shadow-[0_16px_32px_-14px_rgb(0_0_0/0.35),0_0_0_0.5px_rgb(0_0_0/0.15)]">
           {/* sidebar: the modules */}
-          <div className="flex w-[4.75rem] shrink-0 flex-col gap-px bg-[#fafafa] p-1 shadow-[inset_-0.5px_0_0_#e5e5e5]">
+          <div className="flex w-19 shrink-0 flex-col gap-px bg-[#fafafa] p-1 shadow-[inset_-0.5px_0_0_#e5e5e5]">
             <span className="mb-1 flex items-center gap-1 px-1 pt-0.5 font-sans text-[8px] font-bold text-[#121212]">
-              <span className="size-2 rounded-[2px] bg-[#121212]" />
+              <span className="size-2 rounded-xs bg-[#121212]" />
               {t.appName}
             </span>
             {t.modules.map((m, i) => {
@@ -485,11 +485,11 @@ export function AppsTile({ className }: { className?: string }) {
                   aria-pressed={i === index}
                   onClick={() => select(i)}
                   className={cn(
-                    "flex items-center gap-1 rounded-[4px] px-1 py-[3px] text-left font-sans text-[8px] transition-colors",
-                    i === index ? "bg-[#FDF175] font-semibold text-[#121212]" : "text-[#52525b] hover:bg-[#f0f0f0]",
+                    "flex items-center gap-1 rounded-sm px-1 py-0.75 text-left font-sans text-[8px] transition-colors",
+                    i === index ? "bg-canary-yellow font-semibold text-[#121212]" : "text-[#52525b] hover:bg-[#f0f0f0]",
                   )}
                 >
-                  <Icon aria-hidden className="size-[9px] shrink-0" />
+                  <Icon aria-hidden className="size-2.25 shrink-0" />
                   {m}
                 </button>
               );

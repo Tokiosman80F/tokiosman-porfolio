@@ -18,7 +18,7 @@ export default function FinalCta() {
       <div className="ink-card relative overflow-hidden rounded-3xl bg-ink-black text-on-primary">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.05)_1px,transparent_1px)] [mask-image:radial-gradient(80%_80%_at_0%_0%,black,transparent)] bg-[size:4rem_4rem]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.05)_1px,transparent_1px)] mask-[radial-gradient(80%_80%_at_0%_0%,black,transparent)] bg-size-[4rem_4rem]"
         />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_45%_at_0%_0%,rgb(255_255_255/0.14),transparent)]" />
 

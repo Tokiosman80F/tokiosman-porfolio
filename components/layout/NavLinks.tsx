@@ -25,7 +25,7 @@ type Chip = { left: number; width: number; visible: boolean; slide: boolean };
 // pointer stays over the (invisible-until-hovered) panel the whole way down from the link to its contents.
 function ServicesMenu() {
   return (
-    <div className="invisible absolute top-full left-1/2 z-50 w-[56rem] max-w-[90vw] -translate-x-1/2 pt-5 opacity-0 transition-opacity duration-200 group-hover/services:visible group-hover/services:opacity-100 group-focus-within/services:visible group-focus-within/services:opacity-100">
+    <div className="invisible absolute top-full left-1/2 z-50 w-4xl max-w-[90vw] -translate-x-1/2 pt-5 opacity-0 transition-opacity duration-200 group-hover/services:visible group-hover/services:opacity-100 group-focus-within/services:visible group-focus-within/services:opacity-100">
       <div className="grid grid-cols-[12rem_1fr] gap-unit-6 rounded-2xl border border-border-hairline bg-white p-unit-6 shadow-lg">
         <div>
           <p className="font-sans text-body-md font-semibold text-ink-black">{serviceMenu.title}</p>

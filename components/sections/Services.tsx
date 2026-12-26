@@ -26,7 +26,7 @@ function ServiceCard({ id, title, description }: Service) {
   return (
     <article className={cn(cardBase, "flex flex-col")}>
       {/* Art area: fixed height, the illustration fades out at the bottom */}
-      <div aria-hidden className="relative h-60 overflow-hidden [mask-image:linear-gradient(to_bottom,black_78%,transparent)] sm:h-64">
+      <div aria-hidden className="relative h-60 overflow-hidden mask-[linear-gradient(to_bottom,black_78%,transparent)] sm:h-64">
         {arts[id as Exclude<ServiceId, "web">]}
       </div>
       <div className="px-unit-6 pt-unit-2 pb-unit-6 sm:px-unit-8 sm:pb-unit-8">
