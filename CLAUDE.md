@@ -8,7 +8,7 @@ tokiosman.com is the portfolio and sales site for Toki Osman, a software enginee
 
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict, `@/*` → repo root)
 - Tailwind CSS v4, CSS-first: tokens live in `app/globals.css` `@theme`, and there is no `tailwind.config`
-- Motion, Lucide icons, Resend (contact email), Cloudflare Turnstile
+- Lucide icons, Resend (contact email), Cloudflare Turnstile
 - Package manager: **pnpm**
 
 ## Commands
@@ -18,7 +18,7 @@ pnpm dev                              # http://localhost:3000
 pnpm build                            # production build (pages are statically prerendered)
 pnpm lint                             # ESLint
 npx tsc --noEmit                      # type check (run `next typegen` first if route types are missing)
-node --test lib/*.test.mjs              # rate-limit and tile-state tests
+pnpm test                             # contact form, rate-limit and tile-state tests (lib/*.test.mjs)
 ```
 
 `node_modules` is a normal local install. If it is missing, run `pnpm install --frozen-lockfile`.
@@ -31,10 +31,10 @@ app/                 routes: / , /work, /work/[slug], /services/[slug], /blogs, 
   api/views/[slug]   blog view counter
 components/layout/   Header, NavLinks, MobileDock, Footer, Logo, ThemeToggle, SplashLoader, WhatsAppButton
 components/sections/ page sections (Hero, Services, About, Work, Process, Faq, FinalCta, …)
-components/ui/       primitives (PlanButton, Button, SectionHeader, Eyebrow, Highlight, Reveal, …)
+components/ui/       primitives (PlanButton, Button, SectionHeader, Eyebrow, Highlight, …)
 content/             all copy and data as typed TS (site.ts holds name, contacts, bookingUrl)
-hooks/               client hooks: contact form, Turnstile, section scroll-spy, header size, tile autoplay
-lib/                 cn(), contact validation, in-memory rate limit, tile-state reducers
+hooks/               client hooks: contact form, Turnstile, section scroll-spy, header size, tile autoplay, in view, reduced motion
+lib/                 cn(), contact validation, rate limit (Redis, in-memory fallback), tile-state reducers
 public/              images, client logos, tech logos (public/logos), avatars
 docs/                the owner's source notes and reference images
 ```
@@ -46,7 +46,9 @@ docs/                the owner's source notes and reference images
 
 ## Environment variables
 
-`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, set in `.env.local` and in Vercel.
+`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, set in `.env.local` and in Vercel. `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash Redis, from the Vercel integration) hold the blog view counts and the contact form's rate limit; without them the site still works.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, tests and the build on every push to `main` and every pull request.
 
 ## Conventions
 
@@ -56,6 +58,6 @@ docs/                the owner's source notes and reference images
 - Never branch the first render on `useReducedMotion()`, because it breaks hydration. Apply reduced motion in an effect.
 - Real text meets WCAG AA in both the light and dark themes. Dark mode swaps tokens on `html[data-theme="dark"]` and uses no `dark:` variants.
 - Product and audience context is in `PRODUCT.md`.
-- Never commit, stash, reset or check out. The user handles git. This takes precedence over the commit advice in the Next.js block of AGENTS.md.
+- Commit only when the user asks, and never push, stash, reset or check out unasked. Write every commit message as a [conventional commit](https://www.conventionalcommits.org): `type(scope): subject`, with type `feat`, `fix`, `perf`, `refactor`, `style`, `test`, `docs`, `ci`, `build` or `chore`. One kind of change per commit. This takes precedence over the commit advice in the Next.js block of AGENTS.md.
 
 @AGENTS.md

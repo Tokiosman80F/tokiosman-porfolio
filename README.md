@@ -8,7 +8,7 @@ Domain: [tokiosman.com](https://tokiosman.com).
 
 - [Next.js 16](https://nextjs.org) (App Router, Turbopack) and React 19
 - [Tailwind CSS v4](https://tailwindcss.com) with design tokens in `app/globals.css`
-- TypeScript, [Motion](https://motion.dev), [Lucide](https://lucide.dev) icons
+- TypeScript, [Lucide](https://lucide.dev) icons
 - Fonts via `next/font`: Space Grotesk, Inter, JetBrains Mono, Sora (logo)
 - Light and dark theme (token swap on `html[data-theme]`)
 
@@ -22,6 +22,7 @@ pnpm dev      # http://localhost:3000
 pnpm build    # production build
 pnpm start    # serve the production build
 pnpm lint
+pnpm test     # contact form, rate limit and tile rules
 ```
 
 ## Environment variables
@@ -33,6 +34,7 @@ Needed by the contact form (`app/actions/contact.ts`), which emails each enquiry
 | `RESEND_API_KEY` | Sends the enquiry to me and the auto-reply to the visitor, from `hello@tokiosman.com` (the domain must be verified in Resend) |
 | `CONTACT_TO_EMAIL` | Where enquiries are delivered |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile widget and its server-side check |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Optional. Upstash Redis for blog view counts and the form's rate limit (falls back to memory) |
 
 Put them in `.env.local` for local development and in the Vercel project settings for production.
 
