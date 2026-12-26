@@ -1,31 +1,82 @@
 import { site } from "./site";
 
-// The owner's positioning (2026-11-03): a software engineer with strong UI taste (case is set by CSS).
+/** One line of an example plan: AI's wording, the part Toki cuts, and what he writes instead. */
+export type PlanLine = { before: string; cut: string; fix: string; after?: string };
+export type HeroNeed = {
+  /** The visitor's problem, in their words */
+  need: string;
+  /** The service that solves it: its name, price and timeline come from content/service-pages.ts */
+  slug: string;
+  lines: PlanLine[];
+  /** Toki's reason for the edits */
+  note: string;
+};
+
+// DRAFT copy (2026-12-26). The claims come from the owner: AI speeds up every stage, Toki reviews everything that
+// ships (content/process.ts), fixed price and direct contact (PRODUCT.md). The plans are examples, and say so.
 export const hero = {
-  eyebrow: "Software engineer with an eye for design",
-  // Headline: "{prefix} [outcome] that work as well as they look." The outcome box plays through these once, then rests
-  // on the first. Search engines and screen readers get `title` as one plain sentence.
-  title: "I build SaaS products, custom tools, CRM systems and complex apps that work as well as they look.",
-  headline: {
-    prefix: "I build",
-    // Each stays short enough for one highlight box at 375px.
-    outcomes: ["SaaS products", "custom tools", "CRM systems", "complex apps"],
-    suffix: " that work as well as they look.",
-  },
-  lead: "I'm a software engineer with strong UI taste, so what I build is solid underneath and a pleasure to use. From small teams to large companies, I design, build and maintain it myself.",
+  eyebrow: "AI-native software engineer",
+  // Set in two voices: the first line as a machine draft (mono), the second as the finished work (display)
+  headline: { draft: "AI drafts it fast.", final: "I make it work for your business." },
+  lead: "Tell me what's slowing you down. I design and build the software that fixes it, with AI as my tool and every line checked by me, at a price fixed before we start.",
   // The call is the main action (PRODUCT.md); services and prices are the secondary path
   primary: { label: "Book a free 30-min call", href: site.bookingUrl },
   secondary: { label: "See services and prices", href: "#all-services" },
-  // DRAFT copy (not from docs): who the visitor deals with, under the buttons
-  intro: { name: "Hi, I'm Toki", note: "You'll talk to me directly, from the first call to launch." },
-  // Proof strip under the buttons (facts from docs/about-me.md and docs/cta.md)
-  proof: [
-    { value: "20+", label: "Projects shipped" },
-    { value: "3+ yrs", label: "Building end to end" },
-    { value: "24h", label: "Fixed quote after our call" },
-  ],
+  note: "You'll talk to me directly, from the first call to launch.",
+  // The interactive sheet: pick a problem, see AI's draft plan with my edits on it
+  plan: {
+    question: "What's slowing you down?",
+    example: "Example plan",
+    draftKey: "AI's draft",
+    editKey: "My edits",
+    changedTo: "changed to",
+    signature: "Toki",
+    link: "See this service",
+    needs: [
+      {
+        need: "We run on spreadsheets",
+        slug: "web-app-development",
+        lines: [
+          { before: "Build a dashboard with ", cut: "14 screens", fix: "the 3 screens you open daily", after: "." },
+          { before: "Ask the team to ", cut: "re-enter their data", fix: "import their spreadsheets", after: "." },
+          { before: "Give each person a login that shows ", cut: "everything", fix: "only their own work", after: "." },
+        ],
+        note: "Start small. We add the rest once your team is using it.",
+      },
+      {
+        need: "Leads slip away",
+        slug: "crm-payments-automation",
+        lines: [
+          { before: "Send every enquiry to ", cut: "a shared inbox", fix: "your CRM, with an owner", after: "." },
+          { before: "Reply to new leads ", cut: "within two days", fix: "right away, with a booking link", after: "." },
+          { before: "Take deposits by ", cut: "bank transfer", fix: "card, as they book", after: "." },
+        ],
+        note: "The first reply often wins the job, so it shouldn't wait for you.",
+      },
+      {
+        need: "Same questions, every day",
+        slug: "ai-chatbot-for-website",
+        lines: [
+          { before: "Answer customers from ", cut: "the whole internet", fix: "your own documents", after: "." },
+          { before: "When it isn't sure, ", cut: "make a best guess", fix: "pass the customer to you", after: "." },
+          { before: "Show ", cut: "just the answer", fix: "the answer and its source", after: "." },
+        ],
+        note: "A wrong answer costs you more than no answer.",
+      },
+      {
+        need: "Our website brings no work",
+        slug: "nextjs-website-development",
+        lines: [
+          { before: "Open the page with ", cut: "our company story", fix: "what the customer gets", after: "." },
+          { before: "Put the contact form ", cut: "on its own page", fix: "where people decide", after: "." },
+          { before: "Test it on ", cut: "a big monitor", fix: "real phones and slow internet", after: "." },
+        ],
+        note: "Visitors decide in seconds. The first screen has to earn the rest.",
+      },
+    ] satisfies HeroNeed[],
+  },
   trustedBy: {
-    label: "Clients & companies I've built for",
+    label: "20+ projects shipped in 3+ years, for clients and companies like these",
     clients: ["PICTURE TV", "REDAXIFY", "LOGIC MATRIX", "WEBERMELON", "EASYGROWDIGITAL"],
     // Logos from docs/ (trimmed and resized into public/clients). `name` shows next to logos that are only a
     // mark; Redaxify has no file: it is a vector redraw (RedaxifyLogo), the supplied logo was a 146×30 screenshot.
@@ -36,28 +87,5 @@ export const hero = {
       { name: "Webermelon", src: "/clients/webermelon.png", width: 600, height: 600, mark: true },
       { name: "easygrow", src: "/clients/easygrow.png", width: 792, height: 160 },
     ] as { name: string; src?: string; width?: number; height?: number; mark?: boolean }[],
-  },
-  // Live activity feed inside the decorative hero illustration (HeroArt): each badge cycles every 20s.
-  art: {
-    // Left: cursor tag (build activity)
-    cursorTags: [
-      "New lead → Zoho CRM",
-      "Form synced → HubSpot",
-      "Booking confirmed → Calendar",
-      "Bug fixed → #142",
-      "AI chatbot trained on docs",
-      "Email automation triggered",
-      "Next.js 13 → 15 migrated",
-    ],
-    // Right: status card; each line gets a drawn green check (the ✓ isn't part of the text)
-    statuses: [
-      "Stripe payment received",
-      "Deployed to production",
-      "Security check passed",
-      "Speed check passed",
-      "SEO audit complete",
-      "Checked on phone and desktop",
-      "SSL certificate active",
-    ],
   },
 };

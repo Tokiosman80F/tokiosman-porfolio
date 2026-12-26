@@ -301,6 +301,14 @@
   to { transform: translateX(-50%); }
 }
 
+/* Hero sheet (HeroPlan): Toki's edits draw themselves over AI's draft: the strike, then the new words */
+@keyframes edit-strike {
+  from { background-size: 0 2px; }
+}
+@keyframes edit-write {
+  from { background-size: 0 100%; color: transparent; }
+}
+
 /* Process bento: panel content swap. */
 @keyframes tile-in {
   from { opacity: 0; transform: translateY(4px); }
