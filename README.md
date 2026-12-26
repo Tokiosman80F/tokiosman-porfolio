@@ -61,7 +61,7 @@ public/         images, client logos, tech logos, avatars
 docs/           source notes and reference images from the owner
 ```
 
-Design and product context: [`DESIGN.md`](DESIGN.md) (design system), [`PRODUCT.md`](PRODUCT.md) (audience, positioning, principles), [`PROJECT_PROGRESS.md`](PROJECT_PROGRESS.md) (change log and decisions).
+Design and product context: [`DESIGN.md`](DESIGN.md) (design system), [`PRODUCT.md`](PRODUCT.md) (audience, positioning, principles).
 
 ## Before launch
 

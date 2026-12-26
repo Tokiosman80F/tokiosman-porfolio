@@ -1,1 +1,60 @@
+# CLAUDE.md
+
+This file guides Claude Code when it works in this repository.
+
+## Project overview
+
+tokiosman.com is the portfolio and sales site for Toki Osman, a software engineer. Its job is to turn visitors into booked calls and project enquiries. It is deployed on Vercel.
+
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict, `@/*` → repo root)
+- Tailwind CSS v4, CSS-first: tokens live in `app/globals.css` `@theme`, and there is no `tailwind.config`
+- Motion, Lucide icons, Resend (contact email), Cloudflare Turnstile
+- Package manager: **pnpm**
+
+## Commands
+
+```bash
+pnpm dev                              # http://localhost:3000
+pnpm build                            # production build (pages are statically prerendered)
+pnpm lint                             # ESLint
+npx tsc --noEmit                      # type check (run `next typegen` first if route types are missing)
+node --test lib/rate-limit.test.mjs   # rate-limit test
+```
+
+`node_modules` is a normal local install. If it is missing, run `pnpm install --frozen-lockfile`.
+
+## Architecture
+
+```
+app/                 routes: / , /work, /work/[slug], /services/[slug], /blogs, /blogs/[slug], /privacy, /terms
+  actions/contact.ts server action: honeypot, fill time, rate limit, Turnstile, then Resend email + auto-reply
+  api/views/[slug]   blog view counter
+components/layout/   Header, NavLinks, MobileDock, Footer, Logo, ThemeToggle, SplashLoader, WhatsAppButton
+components/sections/ page sections (Hero, Services, About, Work, Process, Faq, FinalCta, …)
+components/ui/       primitives (PlanButton, Button, SectionHeader, Eyebrow, Highlight, Reveal, …)
+content/             all copy and data as typed TS (site.ts holds name, contacts, bookingUrl)
+lib/                 cn(), contact validation, in-memory rate limit
+public/              images, client logos, tech logos (public/logos), avatars
+docs/                the owner's source notes and reference images
+```
+
+- Copy belongs in `content/*.ts`, never hard-coded in components.
+- Pages are Server Components. Add `"use client"` only to small interactive islands.
+- `caseStudiesLive` in `content/projects.ts` toggles the Work section, its links and the `/work` pages.
+- Every booking button opens `site.bookingUrl` as a Cal.com modal (`components/BookingModal.tsx`). Keep booking buttons few (see DESIGN.md).
+
+## Environment variables
+
+`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, set in `.env.local` and in Vercel.
+
+## Conventions
+
+- Follow `DESIGN.md` for every UI change. The code is the source of truth, so update DESIGN.md when the code changes.
+- Use only design tokens: `--color-*: initial` removes Tailwind's default palette, so `bg-gray-*` and similar classes generate nothing.
+- Merge classes with `cn()` from `lib/utils`. Put `leading-*` after a `text-*` size token, otherwise tailwind-merge drops it.
+- Never branch the first render on `useReducedMotion()`, because it breaks hydration. Apply reduced motion in an effect.
+- Real text meets WCAG AA in both the light and dark themes. Dark mode swaps tokens on `html[data-theme="dark"]` and uses no `dark:` variants.
+- Product and audience context is in `PRODUCT.md`.
+- Never commit, stash, reset or check out. The user handles git. This takes precedence over the commit advice in the Next.js block of AGENTS.md.
+
 @AGENTS.md
