@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Inter, JetBrains_Mono, Sora, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Sora, Space_Grotesk } from "next/font/google";
 import { BookingModal } from "@/components/BookingModal";
 import { SplashLoader } from "@/components/layout/SplashLoader";
 import { MotionProvider } from "@/components/MotionProvider";
@@ -10,7 +10,6 @@ import "./globals.css";
 const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
-const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"] });
 // Logo wordmark only
 const sora = Sora({ variable: "--font-sora", subsets: ["latin"] });
 
@@ -53,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning // data-theme is set by the inline script before React loads
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${caveat.variable} ${sora.variable}`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${sora.variable}`}
     >
       <head>
         {/* Without JS, Reveal never runs: show its children */}
@@ -72,7 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             by Vercel once Analytics is on for the project, so production only. */}
         {process.env.NODE_ENV === "production" && <script defer src="/_vercel/insights/script.js" />}
       </head>
-      <body className="font-body-md text-body-md text-on-surface antialiased bg-white max-md:pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
+      <body className="font-sans text-body-md text-on-surface antialiased bg-white max-md:pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
         <SplashLoader />
         <MotionProvider>{children}</MotionProvider>
         <BookingModal />

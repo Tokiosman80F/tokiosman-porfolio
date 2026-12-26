@@ -3,7 +3,6 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-black: #000000;
   --color-transparent: transparent;
 
   /* ink (text) */
@@ -11,13 +10,10 @@
   --color-ink-charcoal: #1A1A1A;
   --color-on-surface: #1b1c1a;
   --color-on-surface-variant: #444748;
-  --color-ink-muted: #6C6B66; /* was #6E6D68; AA on paper-subtle */
-  --color-ink-faint: #75736D; /* was #A2A097; AA on paper-card */
+  --color-ink-muted: #6C6B66; /* AA on paper-subtle */
 
   /* paper (surfaces) */
   --color-paper-card: #FAFAF7;
-  --color-surface: #faf9f5;
-  --color-paper-canvas: #F7F6F2;
   --color-surface-container-low: #f5f4f0;
   --color-surface-container: #efeeea;
   --color-paper-subtle: #EFECE6;
@@ -29,7 +25,7 @@
   /* dark card */
   --color-surface-tint: #5f5e5e;
   --color-primary-container: #1c1b1b;
-  --color-on-primary-container: #B1B0B0; /* was #858383; AA on the dark card gradient */
+  --color-on-primary-container: #B1B0B0; /* AA on the dark card gradient */
   --color-on-primary: #ffffff;
 
   /* accents */
@@ -42,24 +38,20 @@
   --color-error: #b91c1c; /* form errors; #F87171 in dark */
   --color-signal-green-on-primary: #22C55E; /* green text on ink cards (light cards in the dark theme) */
 
-  /* primary button */
+  /* client avatar */
   --color-graphite: #454545;
-  --color-graphite-hover: #383838;
 
   --radius-pill: 0.75rem;
 
   --shadow-offset-sm: 2px 2px 0 var(--color-ink-black);
-  --shadow-offset-md: 3px 3px 0 var(--color-ink-black);
   --shadow-offset-lg: 4px 4px 0 var(--color-ink-black);
-  --shadow-note: 3px 4px 12px rgb(0 0 0 / 0.08);
   --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.2), 0 6px 16px -6px rgb(0 0 0 / 0.35);
 
   --container-page: 1280px;
 
   --spacing-page-pad-desktop: 3rem;
   --spacing-page-pad-mobile: 1.25rem;
-  --spacing-gutter: 1.5rem;
-  /* unit-N = N × 0.25rem, identical to the default scale; removed once Phase 4 markup stops using them */
+  /* unit-N = N × 0.25rem, the same as Tailwind's own scale (p-unit-4 = p-4) */
   --spacing-unit-1: 0.25rem;
   --spacing-unit-2: 0.5rem;
   --spacing-unit-3: 0.75rem;
@@ -69,24 +61,11 @@
   --spacing-unit-12: 3rem;
   --spacing-unit-16: 4rem;
   --spacing-unit-24: 6rem;
-  --spacing-unit-32: 8rem;
 
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
   --font-display: var(--font-space-grotesk);
-  --font-hand: var(--font-caveat);
   --font-logo: var(--font-sora); /* the tokiosman. wordmark */
-  /* per-size family aliases, removed as Phase 4 rewrites the markup */
-  --font-display-hero: var(--font-display);
-  --font-headline-lg: var(--font-display);
-  --font-headline-md: var(--font-display);
-  --font-headline-sm: var(--font-display);
-  --font-body-lead: var(--font-sans);
-  --font-body-md: var(--font-sans);
-  --font-body-sm: var(--font-sans);
-  --font-mono-meta: var(--font-mono);
-  --font-mono-tag: var(--font-mono);
-  --font-quote-annotated: var(--font-hand);
 
   --text-display-hero: 64px;
   --text-display-hero--line-height: 68px;
@@ -132,13 +111,9 @@
   --text-mono-tag--line-height: 14px;
   --text-mono-tag--letter-spacing: 0.04em;
   --text-mono-tag--font-weight: 600;
-  --text-quote-annotated: 20px;
-  --text-quote-annotated--line-height: 24px;
-  --text-quote-annotated--letter-spacing: 0.01em;
-  --text-quote-annotated--font-weight: 500;
 }
 
-/* For small scroll areas inside mock UIs, where a scrollbar would break the illusion. */
+/* For sliders that have their own dots and buttons (CaseGallery, TestimonialCarousel). */
 @utility scrollbar-none {
   scrollbar-width: none;
   &::-webkit-scrollbar {
@@ -161,10 +136,7 @@
   --color-on-surface: #ECEBE6;
   --color-on-surface-variant: #BAB9B3;
   --color-ink-muted: #A3A29C;
-  --color-ink-faint: #97968F;
   --color-paper-card: #1A1A18;
-  --color-surface: #171715;
-  --color-paper-canvas: #151513;
   --color-surface-container-low: #1D1D1B;
   --color-surface-container: #242422;
   --color-paper-subtle: #2A2A27;
@@ -176,10 +148,8 @@
   --color-on-primary: #121211;
   --color-signal-green-ink: #4ADE80;
   --color-graphite: #D4D3CE;
-  --color-graphite-hover: #DCDBD6;
   --color-error: #F87171;
   --color-signal-green-on-primary: #157A3A;
-  --color-black: #ffffff; /* end of the primary button gradient: light button in the dark theme */
 }
 :root[data-theme="dark"] :is(.bg-canary-yellow, .bg-signal-green, .bg-highlight-green, .bg-signal-blue, .bg-\[\#3BFF6F\]) {
   --color-ink-black: #121212;
@@ -199,10 +169,7 @@
   --color-on-surface: #1b1c1a;
   --color-on-surface-variant: #444748;
   --color-ink-muted: #6C6B66;
-  --color-ink-faint: #75736D;
   --color-paper-card: #FAFAF7;
-  --color-surface: #faf9f5;
-  --color-paper-canvas: #F7F6F2;
   --color-surface-container-low: #f5f4f0;
   --color-surface-container: #efeeea;
   --color-paper-subtle: #EFECE6;
@@ -214,10 +181,8 @@
   --color-on-primary: #ffffff;
   --color-signal-green-ink: #157A3A;
   --color-graphite: #454545;
-  --color-graphite-hover: #383838;
   --color-error: #b91c1c;
   --color-signal-green-on-primary: #22C55E;
-  --color-black: #000000;
 }
 
 /* Ink cards in the dark theme: the same mix as the sky blue case study card (signal-blue 18% over the page colour).
