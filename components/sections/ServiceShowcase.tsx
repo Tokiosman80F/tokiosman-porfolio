@@ -58,7 +58,7 @@ export function ServiceShowcase({ items, detailsLabel }: { items: ShowcaseItem[]
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block font-sans text-body-md font-semibold text-ink-black">{it.name}</span>
-                        <span className="mt-0.5 block font-sans text-body-sm text-on-surface-variant lg:hidden">{it.summary}</span>
+                        <span className="mt-0.5 block font-sans text-body-sm text-on-surface-variant max-sm:hidden lg:hidden">{it.summary}</span>
                         <span className="mt-1 block font-mono text-mono-meta text-ink-black">{it.facts[0]}</span>
                       </span>
                       <span

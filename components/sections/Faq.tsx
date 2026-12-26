@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Plus } from "lucide-react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { FoldList } from "@/components/ui/FoldList";
 import { renderHighlighted } from "@/components/ui/Highlight";
 import { Pattern } from "@/components/ui/Pattern";
 import { renderRich } from "@/components/ui/RichText";
@@ -14,7 +15,7 @@ import { CopyEmail } from "./CopyEmail";
 // FAQ as a help-desk thread: sticky intro + "ask me" card on the left, an accordion of questions on the
 // right whose answers open as a reply bubble from Toki. Native <details> with a shared `name`, so one
 // answer is open at a time, keyboard and find-in-page work, answers stay in the HTML for search engines,
-// and only the copy-email button is client JS. Questions are <h3>s; FAQPage JSON-LD is emitted. The open/close
+// and only the copy-email button and the phones' "show all" toggle are client JS. Questions are <h3>s; FAQPage JSON-LD is emitted. The open/close
 // height animation is CSS (`.faq-item` in globals.css), skipped where unsupported or with reduced motion.
 
 function Avatar({ className }: { className?: string }) {
@@ -119,10 +120,14 @@ export default function Faq() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="flex flex-col gap-unit-2 rounded-2xl bg-surface-container-low p-unit-2">
-            {faqs.map((item, i) => (
-              <Question key={item.index} item={item} open={i === 0} />
-            ))}
+          <div className="rounded-2xl bg-surface-container-low p-unit-2">
+            <FoldList limit={5} mobileOnly more={faqSection.more(faqs.length)} className="flex flex-col gap-unit-2" buttonClassName="px-unit-4">
+              {faqs.map((item, i) => (
+                <li key={item.index}>
+                  <Question item={item} open={i === 0} />
+                </li>
+              ))}
+            </FoldList>
           </div>
           <div className="mt-unit-4 lg:hidden">
             <AskCard />

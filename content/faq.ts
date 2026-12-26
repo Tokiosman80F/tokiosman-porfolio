@@ -21,6 +21,8 @@ export const faqSection = {
     { highlight: "Answers.", color: "blue", tilt: "right" },
   ] satisfies HighlightedText,
   lead: "Everything you need to know about hiring me as your software engineer: pricing, timelines, communication, and what happens after launch.",
+  /** Phones show the first 5 questions, then this toggle */
+  more: (n: number) => `Show all ${n} questions`,
   contact: {
     prompt: "Still have a question about your project?",
     email: { label: "Copy email address", copied: "Email copied", address: site.email },
