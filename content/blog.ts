@@ -29,6 +29,8 @@ export type BlogDiagram = {
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Browser tab and search result title: keep it under 48 characters, " · TokiOsman" is added */
+  metaTitle: string;
   description: string;
   /** ISO date */
   date: string;
@@ -57,7 +59,7 @@ export const formatDate = (iso: string) =>
 
 export const blogPage = {
   meta: {
-    title: "Blogs: Next.js, headless CMS and WordPress, in plain English",
+    title: "Blog: Next.js, headless CMS and WordPress",
     description: "Practical articles on Next.js websites, headless CMS, WordPress, speed and security, written for business owners and their teams.",
   },
   back: "Home",
@@ -148,6 +150,7 @@ export const posts: BlogPost[] = [
   {
     slug: "building-monk-mode-blocker",
     title: "I built a free website blocker I can't switch off on a bad day",
+    metaTitle: "Why I built a free website blocker for Windows",
     description:
       "How Monk Mode Blocker came about, who it's for, how it compares to Cold Turkey and Freedom, how it works under the hood, and how to install it.",
     date: "2026-11-06",
@@ -368,6 +371,7 @@ export const posts: BlogPost[] = [
   {
     slug: "headless-cms-nextjs-vs-wordpress",
     title: "What is a headless CMS with Next.js, and how is it better than traditional WordPress?",
+    metaTitle: "Headless CMS with Next.js vs WordPress",
     description:
       "A plain-English guide to headless CMS and Next.js: how it works, how it compares to a classic WordPress site on speed, security, design and cost, and when it isn't worth it.",
     date: "2026-10-25",

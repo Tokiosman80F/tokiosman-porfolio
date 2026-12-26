@@ -32,7 +32,7 @@ const find = (slug: string) => (caseStudiesLive ? projects.findIndex((p) => p.sl
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const p = projects[find((await params).slug)];
   if (!p) return {};
-  const title = `${p.title} · ${p.client} case study`;
+  const title = p.metaTitle;
   const url = projectHref(p);
   return {
     title,

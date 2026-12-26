@@ -746,7 +746,7 @@ export const servicePages: ServicePage[] = [
     art: "health",
     name: "Website maintenance",
     meta: {
-      title: "Website Maintenance Plans for Next.js Sites, from $99/mo",
+      title: "Next.js Website Maintenance Plans, from $99/mo",
       description:
         "Monthly care plans for your Next.js website: updates, uptime monitoring, backups and changes, handled by the developer who knows your code. From $99 a month.",
     },
@@ -1189,7 +1189,7 @@ export const servicePages: ServicePage[] = [
     art: "security",
     name: "WordPress malware removal and hacked site recovery",
     meta: {
-      title: "WordPress Malware Removal & Hacked Site Recovery, from $299",
+      title: "WordPress Malware Removal & Recovery, from $299",
       description:
         "Hacked WordPress site? I remove the malware, backdoors and spam, find and patch how they got in, and request Google's review. Fixed price from $299, with a reinfection guarantee.",
     },

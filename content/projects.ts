@@ -11,6 +11,8 @@ export type Project = {
   /** Label for the tag in the case page's facts; defaults to "Location". */
   tagLabel?: string;
   title: string;
+  /** Browser tab and search result title: keep it under 48 characters, " · TokiOsman" is added */
+  metaTitle: string;
   summary: string;
   quote?: { text: string; author: string };
   services: string[];
@@ -93,6 +95,7 @@ export const projects: Project[] = [
     client: "Picture TV Media",
     tag: "NEW YORK, NY",
     title: "From a client prototype to a full media platform for New York's events",
+    metaTitle: "Picture TV Media case study: Next.js rebuild",
     summary:
       "Picture TV Media covers New York's fashion weeks, film festivals and trade shows. I took the client's prototype and rebuilt the entire website as one platform for events, video, bookings and sponsors, added an AI chatbot, and moved it to a newer, patched version of Next.js.",
     services: ["FULL SITE REVAMP", "PROTOTYPE TO PRODUCTION", "AI CHATBOT", "NEXT.JS UPGRADE", "SECURITY PATCHES"],
@@ -161,6 +164,7 @@ export const projects: Project[] = [
     tag: "LOGIC MATRIX LLC, US",
     tagLabel: "Built at",
     title: "Three interfaces for an AI redaction platform",
+    metaTitle: "Redaxify case study: AI redaction platform",
     summary:
       "Redaxify uses AI to redact and index video, audio, documents and images for teams in legal, government, finance and healthcare. As a frontend developer at Logic Matrix LLC, I built three of its interfaces: the website, the user dashboard and the client board.",
     services: ["FRONTEND DEVELOPMENT", "PUBLIC WEBSITE", "USER DASHBOARD", "CLIENT BOARD"],
@@ -216,6 +220,7 @@ export const projects: Project[] = [
     tag: "OPEN SOURCE · MIT",
     tagLabel: "License",
     title: "A free, open source focus app and site blocker for Windows",
+    metaTitle: "Monk Mode Blocker case study: Windows focus app",
     summary:
       "I built Monk Mode Blocker for my own three-month monk mode: a Windows app, service and browser extension that blocks distracting sites, limits daily time on others, and locks the rules so I can only make them stricter.",
     services: ["DESKTOP APP", "WINDOWS SERVICE", "BROWSER EXTENSION", "OPEN SOURCE"],

@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/blogs/[slug]">): 
   if (!p) return {};
   const url = blogHref(p);
   return {
-    title: p.title,
+    title: p.metaTitle,
     description: p.description,
     alternates: { canonical: url },
     // images: the banner next to this file (opengraph-image.tsx) is picked up automatically
