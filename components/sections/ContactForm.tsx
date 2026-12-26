@@ -1,105 +1,32 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useId } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import { ArrowRight, CalendarDays } from "lucide-react";
-import { sendContact } from "@/app/actions/contact";
 import { InkButtonFace, inkButton, PlanButton } from "@/components/ui/PlanButton";
 import { contactForm as c, projectTypes } from "@/content/final-cta";
-import {
-  ELAPSED,
-  HONEYPOT,
-  readContact,
-  validateContact,
-  type ContactErrors,
-  type ContactField,
-  type ContactState,
-} from "@/lib/contact";
 import { site } from "@/content/site";
+import { useContactForm } from "@/hooks/useContactForm";
+import { HONEYPOT, type ContactField } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
 // Secondary path beside the call (docs/cta.md), always open (user's choice). Validated in the browser first (errors linked with aria-describedby, focus moves to the
 // first one), then again by the server action, which emails the enquiry via Resend. A hidden honeypot field
 // and Cloudflare Turnstile catch bots; the Turnstile script loads only where this form renders.
-// A failed send keeps what they typed and offers email and WhatsApp instead.
+// A failed send keeps what they typed and offers email and WhatsApp instead. The logic is in
+// hooks/useContactForm.ts and hooks/useTurnstile.ts; this file is the markup.
 
-const initial: ContactState = { status: "idle" };
-const turnstileKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 const fieldClass = (invalid: boolean) =>
   cn(
     "mt-1.5 min-h-11 w-full rounded-lg border bg-paper-card px-unit-3 py-2.5 font-sans text-body-md text-ink-black placeholder:text-ink-muted",
     invalid ? "border-error" : "border-border-strong",
   );
 
-declare global {
-  interface Window {
-    turnstile?: {
-      render: (el: HTMLElement, opts: { sitekey: string; theme: string; size: string }) => string;
-      reset: (id?: string) => void;
-      remove: (id: string) => void;
-    };
-  }
-}
-
 export function ContactForm() {
-  const [state, action, pending] = useActionState(sendContact, initial);
-  const shownAt = useRef(0);
-  useEffect(() => {
-    shownAt.current = Date.now();
-  }, []);
-  // Rendered explicitly, not by the script's one-off page scan, so the widget also appears after a
-  // client-side navigation. Its theme follows the site's at render time.
-  // ponytail: toggling the theme later doesn't restyle the widget; re-render on data-theme change if it matters.
-  const widgetEl = useRef<HTMLDivElement>(null);
-  const widgetId = useRef<string | undefined>(undefined);
-  const renderTurnstile = () => {
-    if (!window.turnstile || !widgetEl.current || widgetId.current) return;
-    widgetId.current = window.turnstile.render(widgetEl.current, {
-      sitekey: turnstileKey,
-      theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
-      size: "flexible",
-    });
-  };
-  useEffect(() => {
-    renderTurnstile(); // script already loaded (remount); otherwise onReady below renders it
-    return () => {
-      if (widgetId.current) window.turnstile?.remove(widgetId.current);
-      widgetId.current = undefined;
-    };
-  }, []);
-  // A Turnstile token works once, so a failed send needs a new one before the visitor can retry
-  useEffect(() => {
-    if (state.status === "error") window.turnstile?.reset(widgetId.current);
-  }, [state]);
-  const [clientErrors, setClientErrors] = useState<ContactErrors>({});
-  const formRef = useRef<HTMLFormElement>(null);
+  const { state, pending, errors, onSubmit, widgetEl, renderTurnstile } = useContactForm();
   const uid = useId();
   const id = (f: string) => `${uid}-${f}`;
-
-  // Browser errors win; server errors show once a response is back (not while a new one is pending).
-  const errors: ContactErrors = Object.keys(clientErrors).length
-    ? clientErrors
-    : state.status === "invalid" && !pending
-      ? state.errors
-      : {};
-
-  // Always handled here, never as a native form action: React resets a form after its `action` runs,
-  // which would wipe what the visitor typed when the server answers with an error.
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const values = readContact(data);
-    const errs = validateContact(values);
-    setClientErrors(errs);
-    const first = Object.keys(errs)[0] as ContactField | undefined;
-    if (first) {
-      formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
-      return;
-    }
-    data.set(ELAPSED, String(Date.now() - shownAt.current));
-    startTransition(() => action(data));
-  };
 
   const describe = (f: ContactField) => (errors[f] ? id(`${f}-error`) : undefined);
   const error = (f: ContactField) =>
@@ -134,7 +61,6 @@ export function ContactForm() {
       <p className="mt-1 font-sans text-body-md text-on-surface-variant">{c.subtext}</p>
 
       <form
-        ref={formRef}
         onSubmit={onSubmit}
         noValidate
         className="relative mt-unit-6 space-y-unit-4"

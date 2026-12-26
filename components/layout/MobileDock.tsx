@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { BriefcaseBusiness, LayoutGrid, MessageCircleQuestion, UserRound, type LucideIcon } from "lucide-react";
 import type { NavLink } from "@/content/navigation";
+import { useActiveSection } from "@/hooks/useActiveSection";
 import { cn } from "@/lib/utils";
-import { useActiveSection } from "./NavLinks";
 
 // Phones and small tablets (below md): the section links as a floating dock pinned to the bottom of the
 // screen, thumb-reachable, instead of a hamburger menu. Icon over a short label (same scroll-spy as the desktop

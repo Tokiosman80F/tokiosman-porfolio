@@ -8,7 +8,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 // Resizable floating navbar. Over the landing hero it is large: the full content width (max-w-page), taller,
 // with a bigger wordmark (from lg; 17px on phones, 20px at md) and no shadow. Once the visitor is 40% of the way through the hero
-// (html[data-compact], set by NavLinks) it shrinks to the compact bar (max-w-3xl, h-14) and lifts with a
+// (html[data-compact], set by useCompactHeader) it shrinks to the compact bar (max-w-3xl, h-14) and lifts with a
 // shadow; scrolling back up widens it again. Transitions only run after the first check
 // (html[data-nav-ready]), so a mid-page reload starts compact instead of shrinking on load.
 // [contain:layout] keeps the per-frame size change inside the header (the page never re-lays out).

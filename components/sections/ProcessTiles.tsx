@@ -1,53 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
 import { ArrowRight, Bell, Check, CreditCard, FileText, LayoutDashboard, Lock, Mic, RotateCw, Sparkles, UserRound, Users } from "lucide-react";
 import { GoogleIcon } from "@/components/ui/brand-icons";
 import { PlanButton } from "@/components/ui/PlanButton";
 import { processTiles, type AppRow } from "@/content/process";
+import { useAutoplay } from "@/hooks/useAutoplay";
+import { useSearchDemo } from "@/hooks/useSearchDemo";
 import { cn } from "@/lib/utils";
 
 // Process bento tiles (user-supplied reference, docs/image.png). Each tile plays its little story once
 // when it scrolls into view, then rests; the visitor drives it from there (click/tap/keys). Nothing loops
 // on its own, hovering or focusing a tile hands control to the visitor, and with reduced motion nothing
-// auto-plays at all.
-
-// `finishOnReduce`: with reduced motion, jump straight to the last state instead of staying on the first.
-// Never branch the render itself on useReducedMotion(): the server can't know it, so the first client
-// render must match; the reduced-motion state is applied right after hydration instead.
-function useAutoplay<T extends HTMLElement>(count: number, ms: number, finishOnReduce = false) {
-  const ref = useRef<T>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
-  const reduce = useReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [auto, setAuto] = useState(true);
-
-  useEffect(() => {
-    if (reduce) {
-      if (!finishOnReduce || !auto) return;
-      const t = setTimeout(() => setIndex(count - 1), 0);
-      return () => clearTimeout(t);
-    }
-    if (!inView || !auto || index >= count - 1) return;
-    const t = setTimeout(() => setIndex((i) => i + 1), ms);
-    return () => clearTimeout(t);
-  }, [inView, reduce, auto, index, count, ms, finishOnReduce]);
-
-  return {
-    ref,
-    index,
-    select: (i: number) => {
-      setAuto(false);
-      setIndex(i);
-    },
-    stop: () => setAuto(false),
-    replay: () => {
-      setIndex(0);
-      setAuto(true);
-    },
-  };
-}
+// auto-plays at all. The state rules are in lib/tile-state.ts, the timers in the two hooks.
 
 function Tile({ dark, className, children }: { dark?: boolean; className?: string; children: ReactNode }) {
   return (
@@ -378,43 +343,8 @@ export function DeployTile({ className }: { className?: string }) {
 
 export function SeoTile({ className }: { className?: string }) {
   const t = processTiles.seo;
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-  const reduce = useReducedMotion();
-  const [q, setQ] = useState(0);
-  const [n, setN] = useState(0);
-  const [auto, setAuto] = useState(true);
-  const s = t.searches[q];
-  const typed = n;
-  const done = typed >= s.query.length;
-
-  useEffect(() => {
-    // reduced motion: the full query appears at once (after hydration, so server and client match)
-    if (reduce) {
-      if (n >= s.query.length) return;
-      const id = setTimeout(() => setN(s.query.length), 0);
-      return () => clearTimeout(id);
-    }
-    if (!inView) return;
-    if (n < s.query.length) {
-      const id = setTimeout(() => setN(n + 1), 45);
-      return () => clearTimeout(id);
-    }
-    if (auto && q < t.searches.length - 1) {
-      const id = setTimeout(() => {
-        setQ(q + 1);
-        setN(0);
-      }, 2400);
-      return () => clearTimeout(id);
-    }
-  }, [inView, reduce, n, q, auto, s.query.length, t.searches.length]);
-
-  const next = () => {
-    setAuto(false);
-    setQ((q + 1) % t.searches.length);
-    setN(0);
-  };
-
+  const { ref, query, typed, done, next } = useSearchDemo<HTMLDivElement>(t.searches.map((x) => x.query));
+  const s = t.searches[query];
   return (
     <Tile className={cn("p-unit-6", className)}>
       <div

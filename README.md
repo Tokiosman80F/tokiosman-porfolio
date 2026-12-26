@@ -56,7 +56,8 @@ Case study pages (`/work/[slug]`) are generated from `content/projects.ts`; add 
 app/            routes, layout, global styles, server actions (contact form)
 components/     layout (header, dock, footer), sections, ui primitives
 content/        all site copy and data
-lib/            contact-form validation, rate limit
+hooks/          client hooks (contact form, navigation, tile autoplay)
+lib/            contact-form validation, rate limit, tile-state reducers
 public/         images, client logos, tech logos, avatars
 docs/           source notes and reference images from the owner
 ```

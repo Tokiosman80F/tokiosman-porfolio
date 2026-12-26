@@ -6,78 +6,19 @@ import { icons as serviceIcons } from "@/components/sections/ServiceMenu";
 import type { NavLink } from "@/content/navigation";
 import { servicePageHref, servicePages } from "@/content/service-pages";
 import { serviceMenu } from "@/content/services";
+import { useActiveSection } from "@/hooks/useActiveSection";
+import { useCompactHeader } from "@/hooks/useCompactHeader";
 import { cn } from "@/lib/utils";
 
 // Desktop nav links in an inset tray, with a canary highlight chip (ink edge, the site's highlight-box
-// style) that slides to the section currently in view. Scroll-spy: a section is "current" while it crosses
-// a thin band around the middle of the viewport. Every section on the page is watched, so over one with no
-// link (hero, testimonials, process, contact) nothing is marked.
-// Also drives the header's size: html[data-compact] once the visitor has scrolled 40% of the way through the
-// hero (#home), removed when they scroll back. html[data-nav-ready] is set one frame after the first check,
-// so the header only animates on real scrolling, never on load (a mid-page reload starts compact).
+// style) that slides to the section currently in view (useActiveSection). Also drives the header's size
+// (useCompactHeader).
 //
 // Chip motion: it slides between links only while visible. When it appears it is placed under the link
 // instantly and fades in; when it hides it fades out where it is (it never grows out of, or shrinks into,
 // the tray's edge).
 
 type Chip = { left: number; width: number; visible: boolean; slide: boolean };
-
-// Scroll-spy, shared with the mobile dock: the href of the linked section crossing the middle band of the
-// viewport, or null over a section with no link. Clicking a section link marks it straight away and holds it
-// until the smooth scroll settles, so the highlight goes to the target instead of stopping at every section
-// on the way.
-export function useActiveSection(links: NavLink[]) {
-  const [active, setActive] = useState<string | null>(null);
-  useEffect(() => {
-    // Links are "/#id"; sections are matched by their "#id" part
-    const linked = new Map(links.map((l) => [l.href.slice(l.href.indexOf("#")), l.href]));
-    let seen: string | null = null; // what the scroll position says, even while a click holds the highlight
-    let held = false;
-    let timer: ReturnType<typeof setTimeout>;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          seen = linked.get(`#${e.target.id}`) ?? null;
-          if (!held) setActive(seen);
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    document.querySelectorAll("main section[id]").forEach((s) => io.observe(s));
-
-    const release = () => {
-      held = false;
-      setActive(seen);
-      window.removeEventListener("scroll", onScroll);
-    };
-    const onScroll = () => {
-      clearTimeout(timer);
-      timer = setTimeout(release, 150); // the scroll has settled
-    };
-    const onClick = (e: MouseEvent) => {
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const href = (e.target as Element).closest?.("a[href]")?.getAttribute("href") ?? "";
-      const hash = href.slice(href.indexOf("#"));
-      if (!linked.has(hash) || !document.querySelector(hash)) return; // other link, or the section isn't on this page
-      held = true;
-      setActive(linked.get(hash)!);
-      window.addEventListener("scroll", onScroll, { passive: true });
-      clearTimeout(timer);
-      timer = setTimeout(release, 400); // already there: no scroll will come
-    };
-    document.addEventListener("click", onClick);
-
-    return () => {
-      io.disconnect();
-      clearTimeout(timer);
-      document.removeEventListener("click", onClick);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [links]);
-  return active;
-}
 
 // Hover/focus panel under the "Services" link: the same groups and pages as ServiceMenu (#all-services),
 // condensed into a dropdown. Flush against the link (no margin) with the visual gap as inner padding, so the
@@ -128,24 +69,9 @@ function ServicesMenu() {
 
 export function NavLinks({ links }: { links: NavLink[] }) {
   const active = useActiveSection(links);
+  useCompactHeader();
   const [chip, setChip] = useState<Chip>({ left: 0, width: 0, visible: false, slide: false });
   const trayRef = useRef<HTMLUListElement>(null);
-
-  // "Scrolled" flag for the header size (and the WhatsApp button)
-  useEffect(() => {
-    const onScroll = () => {
-      const hero = document.getElementById("home");
-      const past = hero ? -hero.getBoundingClientRect().top > hero.offsetHeight * 0.4 : window.scrollY > 8;
-      document.documentElement.toggleAttribute("data-compact", past);
-    };
-    onScroll();
-    const ready = requestAnimationFrame(() => document.documentElement.setAttribute("data-nav-ready", ""));
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(ready);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
 
   // Place the chip under the active link, relative to the tray (not the link's own list item)
   useEffect(() => {

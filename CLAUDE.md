@@ -18,7 +18,7 @@ pnpm dev                              # http://localhost:3000
 pnpm build                            # production build (pages are statically prerendered)
 pnpm lint                             # ESLint
 npx tsc --noEmit                      # type check (run `next typegen` first if route types are missing)
-node --test lib/rate-limit.test.mjs   # rate-limit test
+node --test lib/*.test.mjs              # rate-limit and tile-state tests
 ```
 
 `node_modules` is a normal local install. If it is missing, run `pnpm install --frozen-lockfile`.
@@ -33,7 +33,8 @@ components/layout/   Header, NavLinks, MobileDock, Footer, Logo, ThemeToggle, Sp
 components/sections/ page sections (Hero, Services, About, Work, Process, Faq, FinalCta, …)
 components/ui/       primitives (PlanButton, Button, SectionHeader, Eyebrow, Highlight, Reveal, …)
 content/             all copy and data as typed TS (site.ts holds name, contacts, bookingUrl)
-lib/                 cn(), contact validation, in-memory rate limit
+hooks/               client hooks: contact form, Turnstile, section scroll-spy, header size, tile autoplay
+lib/                 cn(), contact validation, in-memory rate limit, tile-state reducers
 public/              images, client logos, tech logos (public/logos), avatars
 docs/                the owner's source notes and reference images
 ```
