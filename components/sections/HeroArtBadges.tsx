@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "@/hooks/useInView";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // Live activity feed for the two hero-illustration badges (SVG groups rendered inside HeroArt's <svg>).
 // Each badge steps to its next message every 20s, the right one offset by 10s so they alternate. The swap

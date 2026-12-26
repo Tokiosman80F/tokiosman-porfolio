@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef } from "react";
-import { useInView, useReducedMotion } from "motion/react";
 import { autoplayReducer, autoplayStart } from "@/lib/tile-state";
+import { useInView } from "./useInView";
+import { useReducedMotion } from "./useReducedMotion";
 
 // Steps through `count` states once, `ms` apart, when the element is 40% on screen, then rests. The visitor
 // takes over with select / stop; replay runs it again.

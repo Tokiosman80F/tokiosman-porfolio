@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
 import type { Testimonial } from "@/content/testimonials";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 // Testimonials carousel (user-supplied reference, docs/testimonial.png): native horizontal scroll with

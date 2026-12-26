@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef } from "react";
-import { useInView, useReducedMotion } from "motion/react";
 import { searchReducer, searchStart } from "@/lib/tile-state";
+import { useInView } from "./useInView";
+import { useReducedMotion } from "./useReducedMotion";
 
 const TYPE_MS = 45; // per character
 const HOLD_MS = 2400; // a finished query rests this long before the next
