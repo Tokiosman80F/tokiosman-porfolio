@@ -8,7 +8,7 @@ import { services, servicesSection, type Service, type ServiceId } from "@/conte
 import { cn } from "@/lib/utils";
 import { BrowserArt, CallArt, ChatArt, GlobeArt, PhoneArt } from "./ServiceArt";
 
-// "What I build" (references: docs/what-we-build-1.png, -2.png): centred heading with a highlight, then
+// "What I build" (reference: docs/what-we-build-1.png): centred heading with a highlight, then
 // soft grey cards on white, each an illustration over a title and one line; the last card runs full
 // width with the client list and a globe. The list of every service page is its own section (ServiceMenu).
 const arts: Record<Exclude<ServiceId, "web">, ReactNode> = {

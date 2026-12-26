@@ -31,7 +31,7 @@ export const testimonialsSection = {
   cta: { label: "Book a free call", href: site.bookingUrl },
 };
 
-// "#" = placeholder until the real URL exists (tracked in PROJECT_PROGRESS.md).
+// "#" = placeholder until the real URL exists.
 export const testimonials: Testimonial[] = [
   {
     kind: "quote",

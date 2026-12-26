@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { icons as serviceIcons } from "@/components/sections/ServiceMenu";
 import type { NavLink } from "@/content/navigation";
 import { servicePageHref, servicePages } from "@/content/service-pages";
@@ -88,12 +89,12 @@ function ServicesMenu() {
         <div>
           <p className="font-sans text-body-md font-semibold text-ink-black">{serviceMenu.title}</p>
           <p className="mt-unit-2 font-sans text-body-sm text-ink-muted">{serviceMenu.lead}</p>
-          <a
+          <Link
             href="/#all-services"
             className="mt-unit-4 inline-block font-mono text-mono-meta tracking-wider text-ink-black underline decoration-canary-yellow decoration-2 underline-offset-4"
           >
             {serviceMenu.detailsLabel} →
-          </a>
+          </Link>
         </div>
         <div className="grid grid-cols-2 gap-x-unit-6 gap-y-unit-4">
           {serviceMenu.groups.map((group) => (

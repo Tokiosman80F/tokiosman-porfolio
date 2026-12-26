@@ -5,7 +5,7 @@ import { serviceArt as art } from "@/content/services";
 import { cn } from "@/lib/utils";
 import { Globe } from "./Globe";
 
-// Decorative illustrations for the "What I build" cards (references: docs/what-we-build-1.png, -2.png).
+// Decorative illustrations for the "What I build" cards (reference: docs/what-we-build-1.png).
 // Drawn in HTML/CSS with the design tokens. Each fills the card's art area (`relative`, fixed height)
 // and lifts slightly when the card is hovered (`group`).
 const lift = "transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transition-none";
@@ -150,7 +150,7 @@ function CalendarIcon() {
   );
 }
 const notifIcons = [
-  <Image key="zoho" src="/logos/zoho.svg" alt="" width={20} height={20} unoptimized className="size-5" />,
+  <Image key="zoho" src="/logos/zoho.svg" alt="" width={20} height={20} unoptimized className="size-5 object-contain" />,
   <Image key="stripe" src="/logos/stripe.svg" alt="" width={20} height={20} unoptimized className="size-5" />,
   <CalendarIcon key="cal" />,
 ];

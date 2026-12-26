@@ -1,7 +1,7 @@
 import type { HighlightedText } from "@/components/ui/Highlight";
 
 // DRAFT copy for review, in the owner's voice: the owner's positioning (2026-11-03) and docs/services.md.
-// Layout and illustrations follow docs/what-we-build-1.png and -2.png.
+// Layout and illustrations follow docs/what-we-build-1.png.
 
 export type ServiceId = "build" | "integrations" | "ai-seo" | "strategy" | "web";
 export type Service = { id: ServiceId; title: string; description: string };
