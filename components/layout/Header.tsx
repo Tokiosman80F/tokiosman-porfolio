@@ -1,6 +1,6 @@
 import { CalendarDays } from "lucide-react";
 import { PlanButton } from "@/components/ui/PlanButton";
-import { headerCta, primaryNav } from "@/content/navigation";
+import { headerCta, primaryNav, skipLink } from "@/content/navigation";
 import Logo from "./Logo";
 import { MobileDock } from "./MobileDock";
 import { NavLinks } from "./NavLinks";
@@ -32,6 +32,13 @@ const logo =
 export default function Header() {
   return (
     <>
+      {/* First Tab stop: off screen until focused. Every page's <main> has id="main". */}
+      <a
+        href={skipLink.href}
+        className="fixed top-unit-3 left-unit-3 z-100 -translate-y-24 rounded-lg bg-ink-black px-unit-4 py-unit-3 font-sans text-body-md font-semibold text-white focus:translate-y-0"
+      >
+        {skipLink.label}
+      </a>
       <header className="pointer-events-none fixed contain-[layout] inset-x-0 top-0 z-50 px-page-pad-mobile pt-unit-3 sm:pt-unit-4 lg:px-page-pad-desktop">
         <div className={bar}>
           <Logo size="sm" className={logo} />

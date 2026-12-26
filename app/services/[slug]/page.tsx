@@ -135,7 +135,7 @@ export default async function ServicePageRoute({ params }: PageProps<"/services/
   return (
     <>
       <Header />
-      <main className="w-full bg-white">
+      <main id="main" className="w-full bg-white">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(p)).replace(/</g, "\\u003c") }} />
 
         {/* ── Hero ── */}

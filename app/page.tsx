@@ -47,7 +47,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="min-h-screen w-full bg-white">
+      <main id="main" className="min-h-screen w-full bg-white">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c") }} />
         <div className="flex w-full flex-col">
           {/* Reading path: what I build → every service with prices → who builds it and proof → how it runs → questions → contact.

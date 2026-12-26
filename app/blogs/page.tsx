@@ -27,7 +27,7 @@ export default function BlogPage() {
   return (
     <>
       <Header />
-      <main className="w-full bg-white">
+      <main id="main" className="w-full bg-white">
         <Section className="pt-28 lg:pt-36">
           <nav aria-label="Breadcrumb" className="mb-unit-6 font-mono text-mono-meta tracking-wider uppercase">
             <Link href="/" className="tap-target group inline-flex items-center gap-unit-2 text-ink-black hover:underline">

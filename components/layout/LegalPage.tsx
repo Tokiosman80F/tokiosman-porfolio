@@ -10,7 +10,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
     <>
       <Header />
-      <main className="w-full bg-white">
+      <main id="main" className="w-full bg-white">
         <Section border="none" className="pt-28 lg:pt-36">
           <div className="max-w-3xl">
           <h1 className="font-display text-display-hero-mobile leading-[1.05] font-bold text-ink-black uppercase md:text-[3.25rem]">{doc.title}</h1>

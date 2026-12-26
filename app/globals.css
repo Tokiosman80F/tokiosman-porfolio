@@ -196,7 +196,7 @@
   --color-on-primary-container: #B9C4D3;
   --color-surface-tint: #8C98A8;
   --color-signal-green-on-primary: #4ADE80;
-  --color-signal-green-ink: #157A3A; /* the "Recommended" badge: green text on its pale tint */
+  --color-signal-green-ink: #11652F; /* the "Recommended" badge: green text on its pale tint */
   outline: 1px solid color-mix(in srgb, var(--color-signal-blue) 40%, transparent);
   outline-offset: -1px;
 }

@@ -141,7 +141,8 @@ function Block({ block: b }: { block: BlogBlock }) {
       return <Diagram diagram={b.diagram} />;
     case "table":
       return (
-        <div className="overflow-x-auto rounded-2xl border border-border-hairline">
+        // focusable, so the arrow keys can scroll it on phones
+        <div role="region" aria-label={b.caption} tabIndex={0} className="overflow-x-auto rounded-2xl border border-border-hairline">
           <table className="w-full min-w-xl border-collapse text-left font-sans text-body-sm">
             <caption className="sr-only">{b.caption}</caption>
             <thead className="bg-surface-container-low">
@@ -198,7 +199,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
   return (
     <>
       <Header />
-      <main className="w-full bg-white">
+      <main id="main" className="w-full bg-white">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         <article>
           <header className="px-page-pad-mobile pt-28 lg:px-page-pad-desktop lg:pt-36">

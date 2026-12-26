@@ -40,7 +40,8 @@ export function CaseGallery({ images, title, address, dark }: { images: ProjectI
             <span className="size-2.5 rounded-full bg-[#f59e0b]/80" />
             <span className="size-2.5 rounded-full bg-[#10b981]/80" />
           </span>
-          <span className="min-w-0 flex-1 truncate rounded-md bg-white px-unit-2 py-0.5 text-center font-mono text-[11px] text-ink-muted">{address}</span>
+          {/* on the ink tone this field stays light in both themes, so its text stays dark */}
+          <span className={cn("min-w-0 flex-1 truncate rounded-md bg-white px-unit-2 py-0.5 text-center font-mono text-[11px]", dark ? "text-on-accent/70" : "text-ink-muted")}>{address}</span>
           {many && (
             <span aria-hidden className="font-mono text-[11px] text-ink-muted tabular-nums">
               {String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
@@ -90,7 +91,7 @@ export function CaseGallery({ images, title, address, dark }: { images: ProjectI
                 onClick={() => go(i)}
                 aria-label={`Screenshot ${i + 1} of ${images.length}`}
                 aria-current={i === active ? "true" : undefined}
-                className="tap-target group flex h-6 items-center px-1"
+                className="group flex h-10 min-w-6 items-center justify-center"
               >
                 <span
                   aria-hidden

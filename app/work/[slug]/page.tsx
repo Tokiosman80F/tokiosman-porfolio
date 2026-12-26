@@ -58,7 +58,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   return (
     <>
       <Header />
-      <main className="w-full bg-white">
+      <main id="main" className="w-full bg-white">
         <article>
           {/* ── Opened case file: tab, title, facts ── */}
           <section id="case" className="px-page-pad-mobile pt-28 pb-unit-12 lg:px-page-pad-desktop lg:pt-36 lg:pb-unit-16">

@@ -16,4 +16,6 @@ export const primaryNav: NavLink[] = [
   { label: "FAQ", href: "/#faq" },
 ];
 
+export const skipLink: NavLink = { label: "Skip to content", href: "#main" };
+
 export const headerCta: NavLink = { label: "Book a call", href: site.bookingUrl, external: true };
