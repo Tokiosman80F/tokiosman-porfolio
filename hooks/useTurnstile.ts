@@ -22,14 +22,22 @@ export function useTurnstile() {
 
   const render = useCallback(() => {
     if (!window.turnstile || !widgetEl.current || widgetId.current) return;
-    widgetId.current = window.turnstile.render(widgetEl.current, {
-      sitekey,
-      theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
-      size: "flexible",
-    });
+    // Turnstile throws on a missing or malformed key. Uncaught in an effect, that would replace the whole page
+    // with Next's error screen; without the widget only sending fails, and the form then offers email and WhatsApp.
+    try {
+      widgetId.current = window.turnstile.render(widgetEl.current, {
+        sitekey,
+        theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+        size: "flexible",
+      });
+    } catch (e) {
+      console.error("[contact] Turnstile (is NEXT_PUBLIC_TURNSTILE_SITE_KEY set?):", e);
+    }
   }, []);
 
-  const reset = useCallback(() => window.turnstile?.reset(widgetId.current), []);
+  const reset = useCallback(() => {
+    if (widgetId.current) window.turnstile?.reset(widgetId.current);
+  }, []);
 
   useEffect(() => {
     render(); // script already loaded (remount); otherwise its onReady renders it
