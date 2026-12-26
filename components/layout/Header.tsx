@@ -4,6 +4,7 @@ import { headerCta, primaryNav, skipLink } from "@/content/navigation";
 import Logo from "./Logo";
 import { MobileDock } from "./MobileDock";
 import { NavLinks } from "./NavLinks";
+import { ServicesMenu } from "./ServicesMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
 // Resizable floating navbar. Over the landing hero it is large: the full content width (max-w-page), taller,
@@ -43,7 +44,7 @@ export default function Header() {
         <div className={bar}>
           <Logo size="sm" className={logo} />
           <nav aria-label="Primary" className="hidden flex-1 justify-center md:flex">
-            <NavLinks links={primaryNav} />
+            <NavLinks links={primaryNav} servicesMenu={<ServicesMenu />} />
           </nav>
           <div className="ml-auto flex items-center gap-unit-2 md:ml-0">
             <ThemeToggle />
