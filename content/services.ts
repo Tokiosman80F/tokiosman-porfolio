@@ -60,7 +60,7 @@ export const serviceArt = {
   browserTabs: ["tokiosman. — I build software", "Home — Figma"],
   browserUrl: "tokiosman.com",
   browserNav: ["Services", "About", "Work", "FAQ"],
-  browserEyebrow: "Software engineer with an eye for design",
+  browserEyebrow: "AI-native software engineer",
   browserCta: { nav: "Book a call", primary: "Book a call", secondary: "See prices" },
   notifications: [
     { app: "Zoho CRM", text: "New lead from your contact form" },

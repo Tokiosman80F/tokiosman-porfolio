@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, Plus, RotateCw, SlidersHorizontal, Star, X } from "lucide-react";
 import { FigmaIcon } from "@/components/ui/brand-icons";
+import { hero } from "@/content/hero";
 import { serviceArt as art } from "@/content/services";
 import { cn } from "@/lib/utils";
 import { lift } from "./lift";
@@ -105,10 +106,8 @@ export function BrowserArt() {
           <p className="mt-2 text-center font-sans text-[6px] font-semibold text-[#121212] underline decoration-canary-yellow decoration-1 underline-offset-2">
             {art.browserEyebrow}
           </p>
-          <p className="mt-1.5 text-center font-display text-[13px] leading-tight font-bold text-[#121212] uppercase">
-            I build{" "}
-            <span className="rounded-xs border border-[#121212] bg-canary-yellow px-0.5 shadow-[1.5px_1.5px_0_#121212]">SaaS products</span>
-          </p>
+          <p className="mt-1 text-center font-mono text-[8px] leading-tight text-[#555]">{hero.headline.draft}</p>
+          <p className="text-center font-display text-[13px] leading-tight font-bold text-[#121212] uppercase">{hero.headline.final}</p>
           <div className="mx-auto mt-2 h-0.75 w-3/5 rounded-full bg-[#d9d9d9]" />
           <div className="mx-auto mt-1 h-0.75 w-2/5 rounded-full bg-[#d9d9d9]" />
           <div className="relative mt-2.5 flex justify-center gap-1.5 font-sans text-[6.5px] font-semibold">
