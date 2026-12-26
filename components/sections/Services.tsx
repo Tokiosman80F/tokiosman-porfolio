@@ -6,7 +6,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { hero } from "@/content/hero";
 import { services, servicesSection, type Service, type ServiceId } from "@/content/services";
 import { cn } from "@/lib/utils";
-import { BrowserArt, CallArt, ChatArt, GlobeArt, PhoneArt } from "./ServiceArt";
+import { BrowserArt, CallArt, ChatArt, GlobeArt, PhoneArt } from "./service-art";
 
 // "What I build" (reference: docs/what-we-build-1.png): centred heading with a highlight, then
 // soft grey cards on white, each an illustration over a title and one line; the last card runs full

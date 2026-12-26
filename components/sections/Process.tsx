@@ -2,7 +2,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { processSection } from "@/content/process";
-import { AiTile, AppsTile, BuildTile, DeployTile, SeoTile, UpdatesTile } from "./ProcessTiles";
+import { AiTile, AppsTile, BuildTile, DeployTile, SeoTile, UpdatesTile } from "./process-tiles";
 
 // Bento grid after the user's reference (docs/image.png), plus a full-width AI row.
 // lg: 4 columns  [Build ↕][Updates][Deploy ⟷]   /   [Build][SEO ⟷][Apps]   /   [AI ⟷⟷⟷⟷]

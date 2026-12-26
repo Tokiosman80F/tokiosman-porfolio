@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { servicePageHref, servicePages, type ServicePage } from "@/content/service-pages";
 import { serviceMenu } from "@/content/services";
-import { BrowserArt, CallArt, ChatArt, DashboardArt, HeadlessArt, HealthArt, PhoneArt, SecurityArt } from "./ServiceArt";
+import { BrowserArt, CallArt, ChatArt, DashboardArt, HeadlessArt, HealthArt, PhoneArt, SecurityArt } from "./service-art";
 import { ServiceShowcase, type ShowcaseItem } from "./ServiceShowcase";
 
 // "Every service" section (#all-services, right after What I build): a heading, then every service page grouped

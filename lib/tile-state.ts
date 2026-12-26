@@ -1,4 +1,4 @@
-// State rules for the self-playing Process tiles (components/sections/ProcessTiles.tsx), as pure reducers.
+// State rules for the self-playing Process tiles (components/sections/process-tiles), as pure reducers.
 // The timers that drive them live in hooks/useAutoplay.ts and hooks/useSearchDemo.ts.
 
 /** A tile that steps through `index` on its own while `auto` is on. */
