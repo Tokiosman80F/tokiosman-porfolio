@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { Resend } from "resend";
 import { autoReply } from "@/content/final-cta";
 import { ELAPSED, HONEYPOT, MIN_FILL_MS, readContact, validateContact, type ContactData, type ContactState } from "@/lib/contact";
-import { allow } from "@/lib/rate-limit";
+import { allowShared } from "@/lib/rate-limit";
 
 // Contact form → email via Resend. Server-only env: RESEND_API_KEY, TURNSTILE_SECRET_KEY, CONTACT_TO_EMAIL
 // (NEXT_PUBLIC_TURNSTILE_SITE_KEY is the public half, used by the widget). The sending domain must be
@@ -13,8 +13,7 @@ import { allow } from "@/lib/rate-limit";
 // trip gets the error state (with email and WhatsApp links), not a fake success.
 // Emails are plain text, so nothing a visitor types can inject HTML.
 
-// ponytail: in-memory, so the count resets per serverless instance (and on every cold start or deploy).
-// Enough to slow a single abuser; move to a shared store (e.g. Marketplace Redis) if the form is attacked.
+// Per IP address
 const RATE_LIMIT = { max: 5, windowMs: 60 * 60 * 1000 };
 
 const env = (k: string) => process.env[k]?.trim() || "";
@@ -77,7 +76,7 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
   if (!(Number(form.get(ELAPSED)) >= MIN_FILL_MS)) return { status: "error" }; // missing counts as too fast
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-  if (!allow(ip, RATE_LIMIT.max, RATE_LIMIT.windowMs)) return { status: "error" };
+  if (!(await allowShared(`contact:${ip}`, RATE_LIMIT.max, RATE_LIMIT.windowMs))) return { status: "error" };
   if (!(await passesTurnstile(form, ip))) return { status: "error" };
 
   try {

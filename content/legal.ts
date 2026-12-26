@@ -11,7 +11,7 @@ const updated = "2 November 2026";
 
 export const privacy: LegalDoc = {
   title: "Privacy Policy",
-  updated: "3 November 2026",
+  updated: "26 December 2026",
   intro: `This policy explains what personal data I collect through ${site.url.replace("https://", "")}, why, and what you can do about it. It's written to meet the standard of the EU and UK GDPR, wherever you are.`,
   sections: [
     {
@@ -52,6 +52,7 @@ export const privacy: LegalDoc = {
         "Microsoft (Outlook) and Google: email and calendars, which hold booking details and messages.",
         "Meta (WhatsApp and Messenger): only if you message me there.",
         "Cloudflare Turnstile: checks that form submissions come from a person.",
+        "Upstash: counts contact form submissions per IP address for one hour, to stop spam.",
         "Payoneer: processes payments from clients.",
       ],
       after: ["I don't sell your personal data or share it for advertising, as those terms are used in California's privacy laws (CCPA/CPRA). I'd only disclose it to anyone else if the law required me to."],
